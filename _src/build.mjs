@@ -142,8 +142,6 @@ const profiles = {
   },
 };
 
-const services = [['branding-calgary', 'Branding in Calgary'], ['web-design-calgary', 'Web design in Calgary'], ['graphic-design-calgary', 'Graphic design in Calgary'], ['streetwear', 'Streetwear and hoodies']];
-
 const orgId = `${SITE}/#organization`;
 const organization = {
   '@type': 'Organization', '@id': orgId, name: NAME, alternateName: ['NOX Projects', 'NOX'], url: `${SITE}/`,
@@ -199,7 +197,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=12">
+<link rel="stylesheet" href="/styles.css?v=13">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -227,10 +225,6 @@ ${body}
     <nav aria-label="Ventures">
       <h2>Ventures</h2>
       ${ventures.map((v) => `<a href="/ventures/${v.slug}/">${v.name}</a>`).join('\n      ')}
-    </nav>
-    <nav aria-label="Services">
-      <h2>Services</h2>
-      ${services.map(([slug, label]) => `<a href="/${slug}/">${label}</a>`).join('\n      ')}
     </nav>
     <nav aria-label="Company">
       <h2>Company</h2>
@@ -297,15 +291,6 @@ ${ventures.map((v) => `<section class="band ${v.slug}" aria-labelledby="h-${v.sl
   </div>
 </section>`).join('\n')}
 </div>
-<section class="section">
-  <div class="wrap">
-    <h2>Calgary branding, web design and streetwear</h2>
-    <p class="lede">From logo design and websites for Calgary, Edmonton and Alberta businesses to hoodies, pants and tees for late nights.</p>
-    <ul class="grid">
-      ${services.map(([slug, label]) => `<li><h3><a href="/${slug}/">${label}</a></h3></li>`).join('\n      ')}
-    </ul>
-  </div>
-</section>
 ${faqBlock}`,
 }));
 
@@ -442,106 +427,6 @@ out('404.html', page({
 
 const landing = [
   {
-    slug: 'branding-calgary', venture: 'studio', nav: 'Branding in Calgary', service: 'Branding and logo design',
-    title: 'Branding and Logo Design in Calgary | NOX Studio',
-    description: 'Calgary branding and logo design from NOX Studio: brand identity, colour, typography, guidelines and social kits for businesses and startups in Alberta.',
-    h1: 'Branding and logo design in Calgary',
-    lead: 'NOX Studio builds brand identities for small businesses and startups in Calgary, Edmonton and across Alberta.',
-    sections: [
-      ['Brand identity services', [
-        ['Logo design', 'Primary logos, secondary marks, symbols and wordmarks that stay clear on a storefront, a hoodie or a phone screen.'],
-        ['Visual identity', 'Colour palettes, typography and visual direction that make your business recognisable.'],
-        ['Brand guidelines', 'A practical rulebook so your logo, colours and type stay consistent everywhere.'],
-        ['Brand strategy', 'Who you serve, what you stand for and how you should sound, decided before anything is drawn.'],
-        ['Rebranding', 'A refresh or a full rebrand for a business that has outgrown its template.'],
-        ['Social media kits', 'Profile pictures, covers, post and story templates that match your brand.'],
-      ]],
-      ['Who we brand', [
-        ['Small businesses', 'Calgary shops, trades, cafes, studios and service companies ready to look established.'],
-        ['Startups', 'Alberta founders who need a logo, identity and launch assets quickly and clearly.'],
-        ['Clothing brands', 'Apparel and streetwear labels that need a mark that works on tags, prints and packaging.'],
-      ]],
-    ],
-    faqs: [
-      ['Do you offer logo design in Calgary?', 'Yes. NOX Studio designs logos and full brand identities for businesses in Calgary, Edmonton and across Alberta.'],
-      ['What does a brand identity include?', 'Logos, a type system, a colour palette, visual direction, brand guidelines and social media kits.'],
-      ['Can you rebrand an existing business?', 'Yes. We start with what your business stands for, keep what works and rebuild what does not.'],
-    ],
-  },
-  {
-    slug: 'web-design-calgary', venture: 'studio', nav: 'Web design in Calgary', service: 'Web design and development',
-    title: 'Web Design and Development in Calgary | NOX Studio',
-    description: 'Calgary web design from NOX Studio: fast custom websites, responsive development, SEO foundations and managed hosting for Alberta businesses.',
-    h1: 'Web design and development in Calgary',
-    lead: 'Fast, custom websites for businesses in Calgary, Edmonton and across Alberta, built on your brand and easy to edit.',
-    sections: [
-      ['Website services', [
-        ['Custom web design', 'Interface and experience design made for your business, not a recycled template.'],
-        ['Responsive development', 'Websites that work on phones, tablets and desktops.'],
-        ['Content management', 'Edit your own text and images without a developer.'],
-        ['SEO foundations', 'Page titles, structure, sitemaps and structured data so search engines can read your site.'],
-        ['Performance', 'Lean pages that load quickly.'],
-      ]],
-      ['Managed website hosting', [
-        ['Hosting', 'We keep your website live so you can run your business.'],
-        ['Security', 'Security monitoring and weekly backups.'],
-        ['Support', 'Speed audits and direct support from the people who built it.'],
-      ]],
-    ],
-    faqs: [
-      ['How much of the website do I own?', 'You own what we build and you will know how it works.'],
-      ['Do you host websites?', 'Yes. NOX Studio offers managed hosting with security monitoring, weekly backups and direct support.'],
-      ['Do you work outside Calgary?', 'Yes. NOX Studio works with businesses in Edmonton, across Alberta and further afield.'],
-    ],
-  },
-  {
-    slug: 'graphic-design-calgary', venture: 'studio', nav: 'Graphic design in Calgary', service: 'Graphic design',
-    title: 'Graphic, Print and Social Design in Calgary | NOX Studio',
-    description: 'Calgary graphic design from NOX Studio: flyers, posters, business cards, apparel graphics, social content and video editing for Alberta businesses.',
-    h1: 'Graphic design in Calgary',
-    lead: 'Print, social and presentation design that looks like you, for businesses in Calgary, Edmonton and across Alberta.',
-    sections: [
-      ['Design services', [
-        ['Print design', 'Flyers, posters, business cards, menus, signage, stickers and packaging.'],
-        ['Apparel graphics', 'Prints, labels and hang tags for hoodies, T-shirts, sweatshirts, pants, hats and tote bags.'],
-        ['Social media design', 'Posts, stories, covers and ad graphics.'],
-        ['Content strategy', 'A monthly content calendar so you always know what goes out next.'],
-        ['Video editing', 'Short edits for social channels.'],
-        ['Presentations', 'Pitch decks and slides that match your brand.'],
-      ]],
-    ],
-    faqs: [
-      ['Do you design graphics for clothing?', 'Yes. We design prints, labels and tags for apparel such as hoodies, T-shirts and pants.'],
-      ['Can you handle social media content?', 'Yes. We plan a monthly calendar and design the posts and stories.'],
-    ],
-  },
-  {
-    slug: 'streetwear', venture: 'afterhours', nav: 'Streetwear and hoodies', service: 'Luxury streetwear label',
-    title: 'Luxury Streetwear, Hoodies and Pants | NOX Afterhours',
-    description: 'NOX Afterhours is a luxury streetwear label for city nightlife: hoodies, T-shirts, sweatshirts, pants and accessories. Products coming soon.',
-    h1: 'NOX Afterhours luxury streetwear: hoodies, pants and more',
-    lead: 'Luxury streetwear for clubbing, city nights and everything after dark. The first products and prices are still to be announced.',
-    sections: [
-      ['The clothing', [
-        ['Hoodies', 'Pullover and zip hoodies for cold Calgary nights.'],
-        ['T-shirts', 'Graphic tees in the colours of the night.'],
-        ['Sweatshirts', 'Crewneck sweatshirts to layer when the temperature drops.'],
-        ['Pants', 'Sweatpants, joggers, cargo pants and everyday pants for the late shift.'],
-        ['Outerwear', 'Jackets and layers for getting from one place to the next.'],
-        ['Accessories', 'Hats, beanies, tote bags and stickers.'],
-      ]],
-      ['The style', [
-        ['Night streetwear', 'Dark, simple pieces with a hang tag mark you can spot.'],
-        ['Unisex wear', 'Streetwear meant for anyone who keeps late hours.'],
-        ['Nightlife fashion', 'What you wear out, from the first club night to the ride home.'],
-      ]],
-    ],
-    faqs: [
-      ['Does NOX Afterhours sell hoodies and pants?', 'NOX Afterhours is a luxury streetwear label covering hoodies, pants, tees and accessories. Products and prices have not been released yet.'],
-      ['Where can I buy NOX Afterhours clothing?', 'The NOX Afterhours website and store are coming soon.'],
-    ],
-  },
-  {
     slug: 'nox', venture: 'projects', nav: 'The NOX brand', service: 'NOX',
     title: 'NOX Brand: Studio, Archive and Afterhours | The NOX Projects',
     description: 'NOX is a brand from Alberta covering NOX Studio (Calgary branding and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
@@ -645,7 +530,7 @@ out('llms.txt', `${llmsHead}
 - [Contact](${SITE}/contact/): how to reach each venture
 ${ventures.map((v) => `- [${v.name}](${SITE}/ventures/${v.slug}/): ${v.summary}`).join('\n')}
 
-## Services and clothing
+## The NOX brand
 
 ${landing.map((l) => `- [${l.nav}](${SITE}/${l.slug}/): ${l.description}`).join('\n')}
 

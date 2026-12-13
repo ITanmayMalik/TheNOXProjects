@@ -144,3 +144,5 @@ footer .mail{display:inline-flex;align-items:center;min-height:44px;margin-top:8
 .legal h3{margin:24px 0 8px}
 .legal p,.legal ul{margin-top:12px}
 .legal ul{padding-left:20px}
+.cols{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.cols{grid-template-columns:1fr 1fr}}
