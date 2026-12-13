@@ -22,7 +22,7 @@ RewriteRule (^|/)\.git - [F]
 RewriteRule ^(branding-calgary|web-design-calgary|graphic-design-calgary)(/.*)?$ https://thenoxprojects.com/ventures/studio/ [R=301,L]
 RewriteRule ^streetwear(/.*)?$ https://thenoxprojects.com/ventures/afterhours/ [R=301,L]
 # removed comparison pages
-RewriteRule ^(jira-alternative|slack-alternative|alternatives)(/.*)?$ https://thenoxprojects.com/ventures/archive/ [R=301,L]
+RewriteRule ^(jira-alternative|slack-alternative|alternatives)(/.*)?$ https://thenoxprojects.com/ventures/archive/#compare [R=301,L,NE]
 # Markdown for AI agents that ask for it
 RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^$ index.md [L]

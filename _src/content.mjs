@@ -1,0 +1,261 @@
+// Page copy for the venture pages and every FAQ. Facts only: check each venture's own
+// site before changing anything here. Text is inserted as HTML, so avoid raw & and <.
+
+export const homeFaqs = [
+  ['The company', [
+    ['What is The NOX Projects?', 'The NOX Projects is an Alberta parent company with three ventures. NOX Studio is a design studio that builds brands and websites, NOX Archive is a workspace app for projects and documents, and NOX Afterhours is a luxury streetwear label. Each has its own audience and identity, and all three sit under one name and one founder.'],
+    ['Who founded The NOX Projects?', 'Tanmay Malik, often called Tan, founded The NOX Projects. Tanmay is a cybersecurity student and software developer, and builds the ventures that sit under the company.'],
+    ['Where is The NOX Projects based?', 'The NOX Projects is based in Alberta, Canada, and works with Edmonton and Calgary. NOX Studio also takes on clients further afield, and NOX Archive is used in a web browser or on Android wherever you are.'],
+    ['What does the name NOX mean?', 'Nox is Latin for night. It runs through all three ventures: the late hours spent building, the studio frame, the archive you come back to and the clothes made for after dark.'],
+    ['How do I contact The NOX Projects?', 'Email thenoxprojects@gmail.com. You can also reach the founder on LinkedIn or on Instagram at i_tanmaymalik. For design work, NOX Studio takes enquiries on its own website at noxstdio.com.'],
+  ]],
+  ['NOX Studio', [
+    ['What does NOX Studio do?', 'NOX Studio covers branding, website development, graphic design and managed hosting. A project can be one of these, such as a logo on its own, or all of them built as one system.'],
+    ['Who does NOX Studio work with?', 'Mainly small and mid-size businesses and high-growth startups that are done with templates and want a brand and website that match how they actually work.'],
+  ]],
+  ['NOX Archive', [
+    ['What is NOX Archive?', 'NOX Archive is a workspace app where each project keeps its documents, tasks, sprints, board, calendar and reports together. It runs on the web and Android.'],
+    ['Is NOX Archive free?', 'There is a free plan with three projects, documents, tasks, sprints and web and Android sync. Paid plans add project chat, direct messages, invitations, group chats and an encrypted vault, and they are not on sale yet.'],
+  ]],
+  ['NOX Afterhours', [
+    ['What is NOX Afterhours?', 'NOX Afterhours is a luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. It is a clothing label.'],
+    ['Can I buy from NOX Afterhours yet?', 'Not yet. The NOX Afterhours website is coming soon, and products, sizes and prices will be published there.'],
+  ]],
+];
+
+export const studio = {
+  sections: [
+    ['What NOX Studio does', [
+      ['Branding', 'A visual identity that says what the business stands for: primary and secondary logos, type system, colour palette, visual direction, brand guidelines and social media kits. Usually one to two weeks.'],
+      ['Websites', 'Custom interface and experience design, responsive development, a search engine foundation and performance work, so the site is fast and easy to use on any screen. Usually one to two weeks.'],
+      ['Graphic design', 'Ongoing monthly support: social posts and feed layouts, product graphics, brand assets, content direction, a posting plan and a monthly asset calendar.'],
+      ['Managed hosting', 'Fast hosting with security monitoring, weekly backups, speed audits and direct support, so you can run the business instead of the server.'],
+    ]],
+    ['How a project runs', [
+      ['01 Discovery', 'We learn how your business works, who it is for and what you need the work to do.'],
+      ['02 Strategy', 'We decide what goes in the frame: the message, the structure and a roadmap with wireframes.'],
+      ['03 Design', 'We build the visual system in high fidelity and test it in real use.'],
+      ['04 Result', 'We optimise, deploy and hand over. You own what is built.'],
+    ]],
+    ['Who it is for', [
+      ['Small and mid-size businesses', 'A business whose look or website no longer matches the quality of the work.'],
+      ['Startups', 'A new company that needs a brand and a site that can keep up as it grows.'],
+      ['A single piece of the puzzle', 'If you only need a strong logo right now, the scope can be cut down to that.'],
+      ['Something unusual', 'Custom projects with their own technical or creative needs are welcome too.'],
+    ]],
+    ['How the studio works', [
+      ['Structure', 'Every project follows the same clear steps, so you know what happens next.'],
+      ['Honesty', 'You hear what you need to hear. If a request will not help the business, the studio says so.'],
+      ['Craft', 'Design is treated as a trade: show up, do it well and deliver what was promised.'],
+      ['Ownership', 'A small team, direct conversations and no hand-offs. What is built is yours.'],
+    ]],
+    ['What helps to bring', [
+      ['What you do', 'A few plain sentences about the business and who buys from it.'],
+      ['What exists now', 'Your current logo, website, social accounts and anything you want to keep.'],
+      ['What you want to change', 'The problem you are trying to fix, such as a dated site or a look that feels inconsistent.'],
+      ['Timing and budget', 'When you need it and what you can spend. Listed rates are negotiable and scopes are flexible.'],
+    ]],
+  ],
+  faqs: [
+    ['What services does NOX Studio offer?', 'Branding, website development, graphic design and managed hosting. Custom projects that do not fit those four can be quoted separately.'],
+    ['How long does a project take?', 'Branding and website projects usually take one to two weeks each. Graphic design and hosting are ongoing monthly services. Your own timeline depends on the scope you agree.'],
+    ['How much does it cost?', 'NOX Studio publishes average rates on its services page at noxstdio.com/services. Those rates are negotiable, and the scope can be adjusted to fit your budget.'],
+    ['Do you only work with businesses in Calgary and Edmonton?', 'No. The studio is based in Alberta and serves Edmonton and Calgary, and it also works with clients elsewhere, since branding and web projects can run remotely.'],
+    ['Can I get just a logo, or just a website?', 'Yes. You can take one service on its own. Doing brand and website together keeps them consistent, but it is not required.'],
+    ['Do I own the work?', 'Yes. Clients own what is built for them.'],
+    ['Can NOX Studio look after my website after launch?', 'Yes. Managed hosting includes hosting, security monitoring, weekly backups, speed audits and direct support.'],
+    ['How quickly will I hear back?', 'NOX Studio aims to respond within 72 hours. Send your enquiry from the contact page on noxstdio.com.'],
+  ],
+};
+
+export const archive = {
+  sections: [
+    ['What you can do', [
+      ['Documents', 'Write notes inside the project they belong to, import Word, Markdown, text, HTML and CSV files, and comment on selected text.'],
+      ['Tasks', 'Create work items with assignees, story points and due dates, group them into epics and sort them into your own item types.'],
+      ['Chat', 'Talk with your team next to the work: project chats, direct messages and group chats. Part of the paid plans, which are coming soon.'],
+      ['Sync', 'Sign in to keep your work with you across the web and Android.'],
+    ]],
+    ['Every view of a project', [
+      ['Summary', 'Work items, documents, team, story points and work by status on one screen.'],
+      ['Backlog', 'Order what is coming up, then drag it into a sprint.'],
+      ['Sprint', 'Name a sprint, set its dates, work through it and complete it.'],
+      ['Board', 'Move work between Not started, In progress, In review and Done.'],
+      ['Calendar', 'See dated work items and sprint dates month by month.'],
+      ['Reports', 'Completed and remaining story points, with a burndown chart for every sprint.'],
+    ], 'Each project opens with the same set of views, so a team does not need a second tool for planning.'],
+    ['Little things that save time', [
+      ['Search', 'Press Ctrl K to jump to a project, note or conversation.'],
+      ['Starred', 'Star projects, notes and conversations to keep them close.'],
+      ['Keyboard moves', 'Reorder work and change its status with Alt and the arrow keys.'],
+      ['Light and dark', 'Switch theme to suit the room or the hour.'],
+      ['Guest mode', 'Try one project on your own device without creating an account. Guest mode has no chat, vault or sync.'],
+      ['Demo workspace', 'Open a filled-in example workspace and click around before you commit.'],
+    ]],
+    ['Security, stated plainly', [
+      ['Account protection', 'Sign in with email or Google, and add an authenticator app for two-factor authentication.'],
+      ['Encrypted vault', 'A per-project vault for keys and secrets, encrypted on your device with AES-256-GCM. There is no way to recover a lost vault password. Part of the paid plans, which are coming soon.'],
+      ['What is not end-to-end encrypted', 'Ordinary documents, tasks and messages are protected by access rules, but they are not end-to-end encrypted. Keep secrets in the vault and keep your own backups.'],
+    ]],
+    ['Plans', [
+      ['Free: $0', '3 projects, up to 10 people per project, documents, tasks and sprints, web and Android sync, 50 MB of storage, 10 MB per upload.'],
+      ['Premium: $9.99 a month', '10 projects, 25 people per project, 5 GB of storage, plus project chat, direct messages, invitations, group chats and the encrypted vault.'],
+      ['Business: $24.99 per person a month', 'Unlimited projects for 2 to 99 seats, with 10% off from 11 seats.'],
+      ['Unlimited Solo: $29.99 a month', 'Unlimited projects and no storage cap for one independent person, with 100 MB uploads. No invitations or group chats.'],
+    ], 'Only the free plan is available today. Paid plans are not on sale yet, and the currency and taxes will be shown before anyone pays.'],
+  ],
+  faqs: [
+    ['What is NOX Archive for?', 'It keeps the work and the writing about the work in one place. A project holds its documents, backlog, sprints, board, calendar and reports, so you do not have to copy context between separate tools.'],
+    ['Is NOX Archive a Jira, Trello, Slack or Notion replacement?', 'For a small team that wants planning and documents together, it can stand in for much of what people use Jira, Trello or Notion for. It does not replace Slack yet, because chat is part of the paid plans that are not on sale. The comparison table on this page shows what it has and what it lacks.'],
+    ['What can I do on the free plan?', 'Create up to 3 projects with up to 10 people in each, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan.'],
+    ['When will paid plans be available?', 'No date has been announced. The plans are published so you can see what they will include, but no payment can be taken today.'],
+    ['Can I try it without an account?', 'Yes. Guest mode gives you one project stored on your device, and there is also a demo workspace filled with example work.'],
+    ['Is there an app?', 'NOX Archive runs in the browser and has an Android app. There is no iOS app or desktop app at the moment.'],
+    ['What can I import?', 'Word (DOCX), Markdown, plain text and HTML documents, and task spreadsheets as CSV.'],
+    ['Are my documents private?', 'Your workspace is tied to your account and shared only with people who have access to the project. Ordinary documents and messages are not end-to-end encrypted. The privacy and security pages inside the app explain the details.'],
+    ['Does it connect to GitHub or Google Drive?', 'The app has screens for both, but neither connection is live yet, so do not plan around them today.'],
+  ],
+};
+
+export const afterhours = {
+  sections: [
+    ['Made for the night out', [
+      ['Luxury streetwear', 'Streetwear with a luxury feel. Easy shapes, worn with intent. Wear the night.'],
+      ['Club nights', 'For the queue, the floor and the walk to the next place.'],
+      ['Across the city', 'For trains, rideshares and late food, when the city is at its best.'],
+      ['After dark', 'For anyone whose day starts when most people are heading home.'],
+    ], 'NOX Afterhours is clothing for people who enjoy the city at night and want to look like they meant to.'],
+    ['The staples', [
+      ['Hoodies and sweatshirts', 'The layer for stepping out of a warm room into a cold street.'],
+      ['T-shirts', 'The piece that carries the night when the jacket comes off.'],
+      ['Pants and joggers', 'Made to move in, from the first stop to the last.'],
+    ], 'The label is built around streetwear staples. Individual products, fabrics, sizes and prices will be published with the shop.'],
+    ['The mood', [
+      ['Made for after hours', 'The clothes come into their own once the sun is gone.'],
+      ['Stay out. Stay sharp.', 'Comfortable enough for a long night, put together enough for wherever it goes.'],
+      ['The late shift, dressed', 'Dark, confident and quiet. No shouting.'],
+      ['Open when the sun is not', 'A label that keeps the same hours as the people wearing it.'],
+    ]],
+    ['Where things stand', [
+      ['Now', 'The name, identity and direction are set. The website and shop are still being built.'],
+      ['Next', 'The NOX Afterhours website, with products, sizing and prices.'],
+      ['Questions', 'Email thenoxprojects@gmail.com about NOX Afterhours.'],
+    ]],
+  ],
+  faqs: [
+    ['What is NOX Afterhours?', 'A luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. It is one of the three ventures of The NOX Projects.'],
+    ['Is NOX Afterhours a bar or a venue?', 'No. It is a clothing label.'],
+    ['What will it sell?', 'The label is built around streetwear staples such as hoodies, sweatshirts, t-shirts, pants and joggers. The actual products will be listed when the shop opens.'],
+    ['When can I buy something?', 'No launch date has been announced. The website is coming soon, and nothing is on sale yet.'],
+    ['How much will it cost and what sizes will there be?', 'Prices and sizing have not been published. They will appear with the products.'],
+    ['Where is it based?', 'In Alberta, like the rest of The NOX Projects, with Edmonton and Calgary as home ground.'],
+    ['How do I hear about the launch?', 'Email thenoxprojects@gmail.com and ask to hear about NOX Afterhours.'],
+  ],
+};
+
+// Comparison table on the NOX Archive page. Cell codes, in column order NOX, Slack,
+// Jira, Trello, Notion: y yes, n not listed as built in, s coming soon (NOX only),
+// q unclear. A trailing digit is a footnote below. Re-check vendors before editing
+// and update `asOf`.
+const columns = ['NOX Archive', 'Slack', 'Jira', 'Trello', 'Notion'];
+const asOf = 'December 2026';
+const notes = [
+  'Part of NOX Archive paid plans, which are not on sale yet.',
+  'The screens exist in NOX Archive, but the connection is not live yet.',
+  'Paid plans only on that product.',
+  'Through Atlassian Guard, a separate subscription.',
+  'Needs a connected developer account.',
+];
+const groups = [
+  ['Planning', [
+    ['Kanban board', 'y y3 y y y'],
+    ['Backlog', 'y n y q q'],
+    ['Sprints', 'y n y q y'],
+    ['Story points', 'y n y q q'],
+    ['Burndown charts', 'y n y q q'],
+    ['Epics', 'y n y n q'],
+    ['Subtasks or checklists', 'y y y y y'],
+    ['Calendar view', 'y q y y3 y'],
+    ['Timeline or Gantt view', 'n q y y3 y'],
+    ['Task dependencies', 'n q y y y'],
+    ['Custom fields', 'n y3 y y3 y'],
+    ['Custom workflow statuses', 'n y3 y y y'],
+    ['Automation rules', 'n y3 y y y3'],
+  ]],
+  ['Documents', [
+    ['Built-in documents', 'y y y n y'],
+    ['Comments on documents', 'y y q n y'],
+    ['Page version history', 'n q q n y'],
+    ['Import Word or Markdown files', 'y q q n y'],
+    ['Import tasks from CSV', 'y q y q y'],
+  ]],
+  ['Chat and calls', [
+    ['Team or project chat', 's1 y n n n'],
+    ['Direct messages', 's1 y n n n'],
+    ['Group chats', 's1 y n n n'],
+    ['Message threads', 'n y n n n'],
+    ['Voice and video calls', 'n y n n n'],
+    ['Screen sharing', 'n y n n n'],
+    ['Voice or video clips', 'n y n n n'],
+  ]],
+  ['Developers and integrations', [
+    ['GitHub commits or pull requests', 's2 n y5 y5 y5'],
+    ['Public API', 'n y y y y'],
+    ['Integration marketplace', 'n y y y y'],
+  ]],
+  ['Security', [
+    ['Two-factor authentication', 'y y y y y'],
+    ['SAML single sign-on', 'n y3 y4 y4 y3'],
+    ['Audit logs', 'n y3 y3 q y3'],
+    ['Encrypted secrets vault', 's1 n n n n'],
+  ]],
+  ['Apps and access', [
+    ['Web app', 'y y y y y'],
+    ['Android app', 'y y y y y'],
+    ['iOS app', 'n y y y y'],
+    ['Desktop app', 'n y q y y'],
+    ['Try it without an account', 'y n n n n'],
+    ['Free plan', 'y y y y y'],
+    ['Built-in AI features', 'n y3 y3 y3 y3'],
+  ]],
+];
+
+const marks = { y: ['✓', 'Yes'], n: ['✗', 'No'], s: ['◐', 'Coming soon'], q: ['–', 'Unclear'] };
+const cell = (code) => {
+  const [mark, label] = marks[code[0]];
+  const note = code.slice(1);
+  return `<td class="m-${code[0]}"><span aria-hidden="true">${mark}</span><span class="sr">${label}</span>${note ? `<sup><span class="sr"> Note </span>${note}</sup>` : ''}</td>`;
+};
+
+export const compare = () => `<section class="section" id="compare">
+  <div class="wrap">
+    <h2>NOX Archive compared with Slack, Jira, Trello and Notion</h2>
+    <p class="lede">A feature-by-feature checklist, including the things NOX Archive does not have. Checked against each company's public pages in ${asOf}.</p>
+    <ul class="legend">
+      <li><span class="m-y" aria-hidden="true">✓</span> Yes</li>
+      <li><span class="m-n" aria-hidden="true">✗</span> Not listed as a built-in feature</li>
+      <li><span class="m-s" aria-hidden="true">◐</span> NOX Archive: coming soon</li>
+      <li><span class="m-q" aria-hidden="true">–</span> Unclear, or only by adapting a general tool</li>
+    </ul>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Feature comparison table">
+      <table class="compare">
+        <caption class="sr">Features in NOX Archive, Slack, Jira, Trello and Notion</caption>
+        <thead>
+          <tr><th scope="col">Feature</th>${columns.map((c) => `<th scope="col">${c}</th>`).join('')}</tr>
+        </thead>
+        ${groups.map(([name, rows]) => `<tbody>
+          <tr class="group"><th scope="rowgroup" colspan="${columns.length + 1}"><span>${name}</span></th></tr>
+          ${rows.map(([feature, codes]) => `<tr><th scope="row">${feature}</th>${codes.split(' ').map(cell).join('')}</tr>`).join('\n          ')}
+        </tbody>`).join('\n        ')}
+      </table>
+    </div>
+    <ol class="footnotes">
+      ${notes.map((n) => `<li>${n}</li>`).join('\n      ')}
+    </ol>
+    <ul class="grid pick">
+      <li><h3>NOX Archive suits you if</h3><p>You are a person or small team who wants documents, backlog, sprints and reports in one calm place, you work on the web or Android, and you do not need calls or heavy automation.</p></li>
+      <li><h3>Look elsewhere if</h3><p>You need team chat today, voice or video calls, Gantt-style planning, custom workflows, automation, single sign-on, an iOS or desktop app, or a large integration marketplace.</p></li>
+    </ul>
+    <p class="note">Third-party marketplace add-ons are not counted. Features and plan limits change, so confirm anything that matters to you with the vendor. Slack is a trademark of Salesforce; Jira and Trello are trademarks of Atlassian; Notion is a trademark of Notion Labs. NOX Archive is not affiliated with or endorsed by any of them.</p>
+  </div>
+</section>`;
