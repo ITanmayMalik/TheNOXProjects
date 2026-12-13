@@ -293,7 +293,11 @@ Yes. Guest mode gives you one project stored on your device, and there is also a
 
 ### Is there an app?
 
-NOX Archive runs in the browser and has an Android app. There is no iOS app or desktop app at the moment.
+NOX Archive runs in the browser and has an Android app. On iPhone and iPad, use it in the web browser for now; an iOS app is coming soon. There is no desktop app at the moment.
+
+### What is coming next?
+
+Planned features include a timeline view, task dependencies, custom fields and statuses, automation, page version history, message threads, voice and video calls, screen sharing, voice and video clips, AI features and an iOS app. No dates have been announced.
 
 ### What can I import?
 

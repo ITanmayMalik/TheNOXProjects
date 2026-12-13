@@ -114,7 +114,8 @@ export const archive = {
     ['What can I do on the free plan?', 'Create up to 3 projects, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan.'],
     ['When will paid plans be available?', 'No date has been announced. The plans are published so you can see what they will include, but no payment can be taken today.'],
     ['Can I try it without an account?', 'Yes. Guest mode gives you one project stored on your device, and there is also a demo workspace filled with example work.'],
-    ['Is there an app?', 'NOX Archive runs in the browser and has an Android app. There is no iOS app or desktop app at the moment.'],
+    ['Is there an app?', 'NOX Archive runs in the browser and has an Android app. On iPhone and iPad, use it in the web browser for now; an iOS app is coming soon. There is no desktop app at the moment.'],
+    ['What is coming next?', 'Planned features include a timeline view, task dependencies, custom fields and statuses, automation, page version history, message threads, voice and video calls, screen sharing, voice and video clips, AI features and an iOS app. No dates have been announced.'],
     ['What can I import?', 'Word (DOCX), Markdown, plain text and HTML documents, and task spreadsheets as CSV.'],
     ['Are my documents private?', 'Your workspace is tied to your account and shared only with people who have access to the project. Ordinary documents and messages are not end-to-end encrypted. The privacy and security pages inside the app explain the details.'],
     ['Does it connect to GitHub or Google Drive?', 'Yes. A project can connect to a GitHub repository, and documents can be imported from and exported to Google Drive. NOX Archive is still being finished, so some features may not be switched on yet.'],
@@ -158,7 +159,8 @@ export const afterhours = {
 };
 
 // Comparison table on the NOX Archive page. Cell codes, in column order NOX, Slack,
-// Jira, Trello, Notion: y yes, n not listed as built in, q unclear.
+// Jira, Trello, Notion: y yes, n not listed as built in, s coming soon (NOX
+// only), q unclear.
 // For NOX, a feature the app has screens for counts as yes. A trailing digit is a footnote below. Re-check vendors before editing
 // and update `asOf`.
 const columns = ['NOX Archive', 'Slack', 'Jira', 'Trello', 'Notion'];
@@ -179,16 +181,16 @@ const groups = [
     ['Epics', 'y n y n q'],
     ['Subtasks or checklists', 'y y y y y'],
     ['Calendar view', 'y q y y2 y'],
-    ['Timeline or Gantt view', 'n q y y2 y'],
-    ['Task dependencies', 'n q y y y'],
-    ['Custom fields', 'n y2 y y2 y'],
-    ['Custom workflow statuses', 'n y2 y y y'],
-    ['Automation rules', 'n y2 y y y2'],
+    ['Timeline or Gantt view', 's q y y2 y'],
+    ['Task dependencies', 's q y y y'],
+    ['Custom fields', 's y2 y y2 y'],
+    ['Custom workflow statuses', 's y2 y y y'],
+    ['Automation rules', 's y2 y y y2'],
   ]],
   ['Documents', [
     ['Built-in documents', 'y y y n y'],
     ['Comments on documents', 'y y q n y'],
-    ['Page version history', 'n q q n y'],
+    ['Page version history', 's q q n y'],
     ['Import Word or Markdown files', 'y q q n y'],
     ['Import tasks from CSV', 'y q y q y'],
   ]],
@@ -196,10 +198,10 @@ const groups = [
     ['Team or project chat', 'y1 y n n n'],
     ['Direct messages', 'y1 y n n n'],
     ['Group chats', 'y1 y n n n'],
-    ['Message threads', 'n y n n n'],
-    ['Voice and video calls', 'n y n n n'],
-    ['Screen sharing', 'n y n n n'],
-    ['Voice or video clips', 'n y n n n'],
+    ['Message threads', 's y n n n'],
+    ['Voice and video calls', 's y n n n'],
+    ['Screen sharing', 's y n n n'],
+    ['Voice or video clips', 's y n n n'],
   ]],
   ['Developers and integrations', [
     ['GitHub commits or pull requests', 'y n y4 y4 y4'],
@@ -215,15 +217,15 @@ const groups = [
   ['Apps and access', [
     ['Web app', 'y y y y y'],
     ['Android app', 'y y y y y'],
-    ['iOS app', 'n y y y y'],
+    ['iOS app', 's y y y y'],
     ['Desktop app', 'n y q y y'],
     ['Try it without an account', 'y n n n n'],
     ['Free plan', 'y y y y y'],
-    ['Built-in AI features', 'n y y y2 y'],
+    ['Built-in AI features', 's y y y2 y'],
   ]],
 ];
 
-const marks = { y: ['✓', 'Yes'], n: ['✗', 'No'], q: ['–', 'Unclear'] };
+const marks = { y: ['✓', 'Yes'], n: ['✗', 'No'], s: ['◐', 'Coming soon'], q: ['–', 'Unclear'] };
 const cell = (code) => {
   const [mark, label] = marks[code[0]];
   const note = code.slice(1);
@@ -237,6 +239,7 @@ export const compare = () => `<section class="section" id="compare">
     <ul class="legend">
       <li><span class="m-y" aria-hidden="true">✓</span> Yes</li>
       <li><span class="m-n" aria-hidden="true">✗</span> Not listed as a built-in feature</li>
+      <li><span class="m-s" aria-hidden="true">◐</span> NOX Archive: coming soon</li>
       <li><span class="m-q" aria-hidden="true">–</span> Unclear, or only by adapting a general tool</li>
     </ul>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Feature comparison table">
@@ -257,7 +260,7 @@ export const compare = () => `<section class="section" id="compare">
     <p class="note">NOX Archive is still being built, so some features shown here may not be switched on yet.</p>
     <ul class="grid pick">
       <li><h3>NOX Archive suits you if</h3><p>You want documents, backlog, sprints and reports for your project in one calm place, you work on the web or Android, and you do not need calls or heavy automation.</p></li>
-      <li><h3>Look elsewhere if</h3><p>You need voice or video calls, Gantt-style planning, custom workflows, automation, single sign-on, an iOS or desktop app, or a large integration marketplace.</p></li>
+      <li><h3>Look elsewhere if</h3><p>You need voice or video calls, Gantt-style planning, custom workflows or automation today (these are coming soon), or need single sign-on, audit logs, a desktop app or a large integration marketplace.</p></li>
     </ul>
     <p class="note">Third-party marketplace add-ons are not counted. Features and plan limits change, so confirm anything that matters to you with the vendor. Slack is a trademark of Salesforce; Jira and Trello are trademarks of Atlassian; Notion is a trademark of Notion Labs. NOX Archive is not affiliated with or endorsed by any of them.</p>
   </div>
