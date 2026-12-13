@@ -81,6 +81,12 @@ const faqs = [
   ['What does the name NOX mean?', 'Nox is Latin for night.'],
 ];
 
+const aboutMe = [
+  'I do my best work after dark. When the day winds down and the noise drops, I find the focus to think clearly, design carefully and build things properly. Night is when I am most productive.',
+  'It is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. Ideas tend to arrive there as readily as they do at a desk.',
+  'That is why the company is called NOX, Latin for night. It is a name for the hours I work best and enjoy most, and every venture under it carries a part of that: NOX Studio builds, NOX Archive organises and NOX Afterhours goes out.',
+];
+
 const orgId = `${SITE}/#organization`;
 const organization = {
   '@type': 'Organization', '@id': orgId, name: NAME, alternateName: 'NOX Projects', url: `${SITE}/`,
@@ -131,7 +137,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -277,11 +283,13 @@ const textHero = (h1, lead) => `<section class="hero compact">
 out('about/index.html', page({
   path: '/about/', type: 'AboutPage',
   title: 'About The NOX Projects',
-  description: 'The NOX Projects is one parent company for several ventures: NOX Studio, NOX Archive and NOX Afterhours.',
+  description: 'About the founder of The NOX Projects, why it is named after the night, and how NOX Studio, NOX Archive and NOX Afterhours fit together.',
   crumbs: [['Home', '/'], ['About', '/about/']],
   body: `${textHero('One name, many projects.', `${NAME} is the parent company of NOX Studio, NOX Archive and NOX Afterhours.`)}
 <section class="section">
   <div class="wrap narrow">
+    <h2>About me</h2>
+    ${aboutMe.map((p) => `<p>${p}</p>`).join('\n    ')}
     <h2>How it fits together</h2>
     <p>Each venture has its own audience, colours and voice. They share the name and the lowercase <em>nox</em> mark, and each is signed by ${NAME}.</p>
     <h2>The name</h2>
@@ -362,6 +370,10 @@ ${v.intro}
 ${v.url ? `\nWebsite: ${v.url}\n` : ''}
 ${v.sections.map(([h, items]) => `### ${h}\n\n${items.map(([t, d]) => `- ${t}: ${d}`).join('\n')}`).join('\n\n')}
 `).join('\n')}
+## About the founder
+
+${aboutMe.join('\n\n')}
+
 ## Questions and answers
 
 ${faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
