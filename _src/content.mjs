@@ -83,7 +83,7 @@ export const archive = {
       ['Board', 'Move work between Not started, In progress, In review and Done.'],
       ['Calendar', 'See dated work items and sprint dates month by month.'],
       ['Reports', 'Completed and remaining story points, with a burndown chart for every sprint.'],
-    ], 'Each project opens with the same set of views, so a team does not need a second tool for planning.'],
+    ], 'Each project opens with the same set of views, so planning does not need a second tool.'],
     ['Little things that save time', [
       ['Search', 'Press Ctrl K to jump to a project, note or conversation.'],
       ['Starred', 'Star projects, notes and conversations to keep them close.'],
@@ -98,7 +98,7 @@ export const archive = {
       ['What is not end-to-end encrypted', 'Ordinary documents, tasks and messages are protected by access rules, but they are not end-to-end encrypted. Keep secrets in the vault and keep your own backups.'],
     ]],
     ['Plans', [
-      ['Free: $0', '3 projects, up to 10 people per project, documents, tasks and sprints, web and Android sync, 50 MB of storage, 10 MB per upload.'],
+      ['Free: $0', '3 projects, up to 10 people per project, documents, tasks and sprints, web and Android sync, 50 MB of storage, 10 MB per upload. Sending invitations needs a paid plan.'],
       ['Premium: $9.99 a month', '10 projects, 25 people per project, 5 GB of storage, plus project chat, direct messages, invitations, group chats and the encrypted vault.'],
       ['Business: $24.99 per person a month', 'Unlimited projects for 2 to 99 seats, with 10% off from 11 seats.'],
       ['Unlimited Solo: $29.99 a month', 'Unlimited projects and no storage cap for one independent person, with 100 MB uploads. No invitations or group chats.'],
@@ -106,14 +106,14 @@ export const archive = {
   ],
   faqs: [
     ['What is NOX Archive for?', 'It keeps the work and the writing about the work in one place. A project holds its documents, backlog, sprints, board, calendar and reports, so you do not have to copy context between separate tools.'],
-    ['Is NOX Archive a Jira, Trello, Slack or Notion replacement?', 'For a small team that wants planning and documents together, it can stand in for much of what people use Jira, Trello or Notion for. It does not replace Slack yet, because chat is part of the paid plans that are not on sale. The comparison table on this page shows what it has and what it lacks.'],
-    ['What can I do on the free plan?', 'Create up to 3 projects with up to 10 people in each, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan.'],
+    ['Is NOX Archive a Jira, Trello, Slack or Notion replacement?', 'For one person who wants planning and documents together, it covers much of what people use Jira, Trello or Notion for. It is not a team replacement yet, and does not replace Slack, because invitations and chat are part of the paid plans that are not on sale. The comparison table on this page shows what it has and what it lacks.'],
+    ['What can I do on the free plan?', 'Create up to 3 projects, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan, so for now NOX Archive works best for one person.'],
     ['When will paid plans be available?', 'No date has been announced. The plans are published so you can see what they will include, but no payment can be taken today.'],
     ['Can I try it without an account?', 'Yes. Guest mode gives you one project stored on your device, and there is also a demo workspace filled with example work.'],
     ['Is there an app?', 'NOX Archive runs in the browser and has an Android app. There is no iOS app or desktop app at the moment.'],
     ['What can I import?', 'Word (DOCX), Markdown, plain text and HTML documents, and task spreadsheets as CSV.'],
     ['Are my documents private?', 'Your workspace is tied to your account and shared only with people who have access to the project. Ordinary documents and messages are not end-to-end encrypted. The privacy and security pages inside the app explain the details.'],
-    ['Does it connect to GitHub or Google Drive?', 'The app has screens for both, but neither connection is live yet, so do not plan around them today.'],
+    ['Does it connect to GitHub or Google Drive?', 'The app has screens for both, but neither connection is available at the moment, so do not plan around them today.'],
   ],
 };
 
@@ -161,7 +161,7 @@ const columns = ['NOX Archive', 'Slack', 'Jira', 'Trello', 'Notion'];
 const asOf = 'December 2026';
 const notes = [
   'Part of NOX Archive paid plans, which are not on sale yet.',
-  'The screens exist in NOX Archive, but the connection is not live yet.',
+  'NOX Archive has screens for this, but it is not available at the moment.',
   'Paid plans only on that product.',
   'Through Atlassian Guard, a separate subscription.',
   'Needs a connected developer account.',
@@ -199,14 +199,14 @@ const groups = [
     ['Voice or video clips', 'n y n n n'],
   ]],
   ['Developers and integrations', [
-    ['GitHub commits or pull requests', 's2 n y5 y5 y5'],
+    ['GitHub commits or pull requests', 'n2 n y5 y5 y5'],
     ['Public API', 'n y y y y'],
     ['Integration marketplace', 'n y y y y'],
   ]],
   ['Security', [
     ['Two-factor authentication', 'y y y y y'],
     ['SAML single sign-on', 'n y3 y4 y4 y3'],
-    ['Audit logs', 'n y3 y3 q y3'],
+    ['Audit logs', 'n y3 y q y3'],
     ['Encrypted secrets vault', 's1 n n n n'],
   ]],
   ['Apps and access', [
@@ -216,7 +216,7 @@ const groups = [
     ['Desktop app', 'n y q y y'],
     ['Try it without an account', 'y n n n n'],
     ['Free plan', 'y y y y y'],
-    ['Built-in AI features', 'n y3 y3 y3 y3'],
+    ['Built-in AI features', 'n y y y3 y'],
   ]],
 ];
 
@@ -253,8 +253,8 @@ export const compare = () => `<section class="section" id="compare">
       ${notes.map((n) => `<li>${n}</li>`).join('\n      ')}
     </ol>
     <ul class="grid pick">
-      <li><h3>NOX Archive suits you if</h3><p>You are a person or small team who wants documents, backlog, sprints and reports in one calm place, you work on the web or Android, and you do not need calls or heavy automation.</p></li>
-      <li><h3>Look elsewhere if</h3><p>You need team chat today, voice or video calls, Gantt-style planning, custom workflows, automation, single sign-on, an iOS or desktop app, or a large integration marketplace.</p></li>
+      <li><h3>NOX Archive suits you if</h3><p>You want your documents, backlog, sprints and reports in one calm place, you work on the web or Android, and you are mostly working on your own for now. Inviting teammates and chat come with the paid plans.</p></li>
+      <li><h3>Look elsewhere if</h3><p>You need to work with a team or chat today, or need voice or video calls, Gantt-style planning, custom workflows, automation, single sign-on, an iOS or desktop app, or a large integration marketplace.</p></li>
     </ul>
     <p class="note">Third-party marketplace add-ons are not counted. Features and plan limits change, so confirm anything that matters to you with the vendor. Slack is a trademark of Salesforce; Jira and Trello are trademarks of Atlassian; Notion is a trademark of Notion Labs. NOX Archive is not affiliated with or endorsed by any of them.</p>
   </div>
