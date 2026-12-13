@@ -23,6 +23,8 @@ const out = (file, text) => {
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+import { homeFaqs, studio, archive, afterhours, compare } from './content.mjs';
+
 const ventures = [
   {
     slug: 'studio', name: 'NOX Studio', kind: 'Design studio', line: 'Frame the idea. Build it to last.',
@@ -32,20 +34,7 @@ const ventures = [
     description: 'NOX Studio is a Calgary and Edmonton design studio for branding, logo design, websites, graphic design and hosting across Alberta.',
     keywords: 'NOX Studio, Calgary branding, Edmonton branding, Alberta branding agency, logo design Calgary, web design Calgary, graphic design Calgary, brand identity, website hosting',
     intro: 'For businesses that are done with templates, NOX Studio builds clear brands and fast websites as one system, so what you show the world matches how you work.',
-    sections: [
-      ['What NOX Studio does', [
-        ['Branding', 'Logo, colour, type and the guidelines that keep them consistent, built to scale with the business.'],
-        ['Websites', 'Clean, quick websites built on your brand, without the technical headache.'],
-        ['Graphic design', 'Social, print and presentation design, on brand and made to drive action.'],
-        ['Managed hosting', 'Reliable hosting, backups and real support.'],
-      ]],
-      ['How a project runs', [
-        ['01 Discovery', 'We learn how your business works and who it is for.'],
-        ['02 Strategy', 'We decide what goes in the frame: message, structure and roadmap.'],
-        ['03 Design', 'We build the visual system and test it in real use.'],
-        ['04 Result', 'We launch, tune and hand over. You own everything.'],
-      ]],
-    ],
+    ...studio,
   },
   {
     slug: 'archive', name: 'NOX Archive', kind: 'Workspace app', line: 'A clear place for the work ahead.',
@@ -55,14 +44,7 @@ const ventures = [
     description: 'NOX Archive is a workspace for projects, documents and tasks on web and Android, and a simple alternative to Jira, Trello and Notion.',
     keywords: 'NOX Archive, Jira alternative, Slack alternative, Trello alternative, Asana alternative, Notion alternative, Confluence alternative, project management app, task manager, sprint planning, burndown chart, team workspace, documents app',
     intro: 'NOX Archive brings documents, tasks and team conversation into one calm workspace, so context never gets lost between tools.',
-    sections: [
-      ['What you can do', [
-        ['Documents', 'Write, import and discuss documents in the context of the project they belong to.'],
-        ['Tasks', 'Plan tasks, sprints and priorities, and see what is next at a glance.'],
-        ['Chat', 'Talk with your team next to the work. Part of the paid plans, which are coming soon.'],
-        ['Sync', 'Sign in to keep your work with you across the web and Android.'],
-      ]],
-    ],
+    ...archive,
   },
   {
     slug: 'afterhours', name: 'NOX Afterhours', kind: 'Luxury streetwear', line: 'Made for after hours.',
@@ -72,23 +54,11 @@ const ventures = [
     description: 'NOX Afterhours is a luxury streetwear label for clubbing and city nightlife: hoodies, tees, pants and more. Made for after hours.',
     keywords: 'NOX Afterhours, luxury streetwear, Calgary streetwear, Edmonton streetwear, hoodies, sweatshirts, t-shirts, pants, joggers, nightlife fashion, clubwear, Alberta clothing brand',
     intro: 'NOX Afterhours is a luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. Its own website is coming soon.',
-    sections: [
-      ['Made for the night out', [
-        ['Luxury streetwear', 'Streetwear with a luxury feel. Wear the night.'],
-        ['City nightlife', 'For club nights, crossing town and everything that happens after dark.'],
-      ]],
-    ],
+    ...afterhours,
   },
 ];
 
-const faqs = [
-  ['What is The NOX Projects?', 'The NOX Projects is the parent company of NOX Studio, NOX Archive and NOX Afterhours.'],
-  ['What is NOX Studio?', ventures[0].summary.replace(/^An/, 'NOX Studio is an')],
-  ['What is NOX Archive?', 'NOX Archive is a workspace app for projects, documents, tasks and team chat, on the web and Android.'],
-  ['What is NOX Afterhours?', 'NOX Afterhours is a luxury streetwear label for people who enjoy the city at night.'],
-  ['Who founded The NOX Projects?', 'The NOX Projects was founded by Tanmay Malik, a cybersecurity student and software developer.'],
-  ['What does the name NOX mean?', 'Nox is Latin for night.'],
-];
+const faqs = homeFaqs.flatMap(([, list]) => list);
 
 const aboutUs = [
   'My name is Tanmay Malik, or Tan. I am a cybersecurity student and a software developer, and the founder of The NOX Projects.',
@@ -197,7 +167,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=14">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -247,15 +217,19 @@ const action = (v, primary = 'btn') => v.url
   ? `<a class="${primary}" href="${v.url}">${v.cta}</a>`
   : `<span class="soon">${v.cta}</span>`;
 
-const faqBlock = `<section class="section">
-  <div class="wrap narrow">
-    <h2>Questions and answers</h2>
-    ${faqs.map(([q, a]) => `<details>
+const faqItems = (list) => list.map(([q, a]) => `<details>
       <summary>${q}</summary>
       <p>${a}</p>
-    </details>`).join('\n    ')}
+    </details>`).join('\n    ');
+const faqSection = (title, inner) => `<section class="section" id="faq">
+  <div class="wrap narrow">
+    <h2>${title}</h2>
+    ${inner}
   </div>
 </section>`;
+const faqSchema = (url, list) => ({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const faqBlock = faqSection('Questions and answers', homeFaqs.map(([group, list]) => `<h3 class="faq-group">${group}</h3>
+    ${faqItems(list)}`).join('\n    '));
 
 out('index.html', page({
   path: '/',
@@ -300,7 +274,7 @@ for (const v of ventures) {
   out(`ventures/${v.slug}/index.html`, page({
     path, title: v.title, description: v.description, keywords: v.keywords, image: `og-${v.slug}`, theme: v.slug,
     crumbs: [['Home', '/'], [v.name, path]],
-    graph: v.slug === 'archive' ? [{ '@type': 'SoftwareApplication', '@id': `${ARCHIVE}/#app`, name: 'NOX Archive', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', url: ARCHIVE, keywords: v.keywords, publisher: { '@id': orgId } }] : [],
+    graph: [faqSchema(`${SITE}${path}`, v.faqs), ...(v.slug === 'archive' ? [{ '@type': 'SoftwareApplication', '@id': `${ARCHIVE}/#app`, name: 'NOX Archive', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', url: ARCHIVE, keywords: v.keywords, publisher: { '@id': orgId } }] : [])],
     body: `<section class="band ${v.slug} lead">
   <div class="wrap split">
     <div class="copy">
@@ -310,19 +284,22 @@ for (const v of ventures) {
       <p>${v.intro}</p>
       <div class="actions">
         ${action(v)}
+        ${v.slug === 'archive' ? '<a class="more" href="#compare">Compare with Slack, Jira and more</a>' : ''}
       </div>
     </div>
     <img class="lockup" src="/assets/${v.slug}.svg?v=3" width="520" height="320" alt="${v.name} logo">
   </div>
 </section>
-${v.sections.map(([heading, items]) => `<section class="section">
+${v.sections.map(([heading, items, lede]) => `<section class="section">
   <div class="wrap">
-    <h2>${heading}</h2>
+    <h2>${heading}</h2>${lede ? `\n    <p class="lede">${lede}</p>` : ''}
     <ul class="grid">
       ${items.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
     </ul>
   </div>
 </section>`).join('\n')}
+${v.slug === 'archive' ? compare() : ''}
+${faqSection(`${v.name} questions`, faqItems(v.faqs))}
 <section class="section alt">
   <div class="wrap">
     <h2>More from ${NAME}</h2>
@@ -567,6 +544,8 @@ ${ventures.map((v) => `### ${v.name}\n\n${profiles[v.slug].text.join('\n\n')}\n\
 ## Questions and answers
 
 ${faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+
+${ventures.map((v) => `## ${v.name} questions\n\n${v.faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}`).join('\n\n')}
 
 ## Contact
 
