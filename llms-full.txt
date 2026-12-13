@@ -68,9 +68,13 @@ Website: https://nox-archive-two.vercel.app
 - Board: Move work between Not started, In progress, In review and Done.
 - Calendar: See dated work items and sprint dates month by month.
 - Reports: Completed and remaining story points, with a burndown chart for every sprint.
+- Docs: The notes and documentation that belong to the project.
+- Development: Connect a GitHub repository and see its commits, pull requests and issues beside the work.
+- Vault: Keys and secrets for the project, encrypted. Part of the paid plans, which are coming soon.
 
 ### Little things that save time
 
+- Google Drive: Bring documents in from Drive and send copies back.
 - Search: Press Ctrl K to jump to a project, note or conversation.
 - Starred: Star projects, notes and conversations to keep them close.
 - Keyboard moves: Reorder work and change its status with Alt and the arrow keys.
@@ -273,11 +277,11 @@ It keeps the work and the writing about the work in one place. A project holds i
 
 ### Is NOX Archive a Jira, Trello, Slack or Notion replacement?
 
-For one person who wants planning and documents together, it covers much of what people use Jira, Trello or Notion for. It is not a team replacement yet, and does not replace Slack, because invitations and chat are part of the paid plans that are not on sale. The comparison table on this page shows what it has and what it lacks.
+For a small team that wants planning and documents together, it covers much of what people use Jira, Trello or Notion for. Invitations and chat are part of the paid plans, which are coming soon. The comparison table on this page shows what it has and what it lacks.
 
 ### What can I do on the free plan?
 
-Create up to 3 projects, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan, so for now NOX Archive works best for one person.
+Create up to 3 projects, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan.
 
 ### When will paid plans be available?
 
@@ -301,7 +305,7 @@ Your workspace is tied to your account and shared only with people who have acce
 
 ### Does it connect to GitHub or Google Drive?
 
-The app has screens for both, but neither connection is available at the moment, so do not plan around them today.
+Yes. A project can connect to a GitHub repository, and documents can be imported from and exported to Google Drive. NOX Archive is still being finished, so some features may not be switched on yet.
 
 ## NOX Afterhours questions
 
