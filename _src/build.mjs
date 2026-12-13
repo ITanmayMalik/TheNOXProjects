@@ -1,5 +1,5 @@
 // Builds every page and crawler file into the repo root: node _src/build.mjs
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mcp } from './mcp.mjs';
@@ -478,9 +478,15 @@ ${l.sections.map(([heading, items]) => `<section class="section">
 }
 
 const paths = ['/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/', '/privacy/', '/terms/', '/cookies/'];
+// each page lists the images it actually shows, read from the HTML built above
+const imagesOn = (p) => [...new Set([...readFileSync(join(ROOT, p, 'index.html'), 'utf8').matchAll(/<img[^>]*\ssrc="(\/[^"]+)"/g)].map((m) => m[1]))];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${paths.map((p) => `  <url>
+    <loc>${SITE}${p}</loc>
+    <lastmod>${DATE}</lastmod>
+${imagesOn(p).map((src) => `    <image:image><image:loc>${SITE}${esc(src)}</image:loc></image:image>`).join('\n')}
+  </url>`).join('\n')}
 </urlset>
 `);
 
