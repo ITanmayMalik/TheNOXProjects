@@ -86,7 +86,7 @@ Website: https://nox-archive-two.vercel.app
 
 ### Plans
 
-- Free: $0: 3 projects, up to 10 people per project, documents, tasks and sprints, web and Android sync, 50 MB of storage, 10 MB per upload.
+- Free: $0: 3 projects, up to 10 people per project, documents, tasks and sprints, web and Android sync, 50 MB of storage, 10 MB per upload. Sending invitations needs a paid plan.
 - Premium: $9.99 a month: 10 projects, 25 people per project, 5 GB of storage, plus project chat, direct messages, invitations, group chats and the encrypted vault.
 - Business: $24.99 per person a month: Unlimited projects for 2 to 99 seats, with 10% off from 11 seats.
 - Unlimited Solo: $29.99 a month: Unlimited projects and no storage cap for one independent person, with 100 MB uploads. No invitations or group chats.
@@ -273,11 +273,11 @@ It keeps the work and the writing about the work in one place. A project holds i
 
 ### Is NOX Archive a Jira, Trello, Slack or Notion replacement?
 
-For a small team that wants planning and documents together, it can stand in for much of what people use Jira, Trello or Notion for. It does not replace Slack yet, because chat is part of the paid plans that are not on sale. The comparison table on this page shows what it has and what it lacks.
+For one person who wants planning and documents together, it covers much of what people use Jira, Trello or Notion for. It is not a team replacement yet, and does not replace Slack, because invitations and chat are part of the paid plans that are not on sale. The comparison table on this page shows what it has and what it lacks.
 
 ### What can I do on the free plan?
 
-Create up to 3 projects with up to 10 people in each, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan.
+Create up to 3 projects, write and import documents, plan tasks and sprints, and sync between the web and Android. Chat, direct messages, sending invitations, group chats and the vault need a paid plan, so for now NOX Archive works best for one person.
 
 ### When will paid plans be available?
 
@@ -301,7 +301,7 @@ Your workspace is tied to your account and shared only with people who have acce
 
 ### Does it connect to GitHub or Google Drive?
 
-The app has screens for both, but neither connection is live yet, so do not plan around them today.
+The app has screens for both, but neither connection is available at the moment, so do not plan around them today.
 
 ## NOX Afterhours questions
 
