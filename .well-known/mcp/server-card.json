@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "thenoxprojects",
+  "serverInfo": {
+    "name": "thenoxprojects",
+    "title": "The NOX Projects",
+    "version": "1.0.0"
+  },
+  "description": "Read-only facts about The NOX Projects, its ventures and how to contact it.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://thenoxprojects.com/mcp.php"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    "dynamic"
+  ]
+}
