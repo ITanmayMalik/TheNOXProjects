@@ -24,4 +24,5 @@
 
 ## Optional
 
+- [Terms and privacy](https://thenoxprojects.com/terms/)
 - [Full text](https://thenoxprojects.com/llms-full.txt)

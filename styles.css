@@ -137,3 +137,5 @@ footer .mail{display:inline-flex;align-items:center;min-height:44px;margin-top:8
 .note{margin-top:24px;font-size:14px;color:var(--slate)}
 .band.projects{background:var(--ink) url(/assets/pattern-projects.svg?v=8) 0 0/60px 60px}
 @media (max-width:420px){.brand img{height:30px}}
+.grid li.projects{background:var(--ink);color:var(--paper)}
+.grid li.projects a{color:var(--paper)}
