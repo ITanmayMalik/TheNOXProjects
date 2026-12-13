@@ -3,6 +3,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mcp } from './mcp.mjs';
+import { legal } from './legal.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thenoxprojects.com';
@@ -10,7 +11,6 @@ const DATE = '2026-12-13'; // bump when page content changes
 const NAME = 'The NOX Projects';
 const STUDIO = 'https://noxstdio.com';
 const ARCHIVE = 'https://nox-archive-two.vercel.app';
-const EMAIL = 'info@noxstdio.com';
 const COMPANY_EMAIL = 'thenoxprojects@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/tanmaymalik/';
 const INSTAGRAM = 'https://www.instagram.com/i_tanmaymalik/';
@@ -30,6 +30,7 @@ const ventures = [
     url: STUDIO, cta: 'Visit NOX Studio',
     title: 'NOX Studio: Calgary branding, logo and web design',
     description: 'NOX Studio is a Calgary and Edmonton design studio for branding, logo design, websites, graphic design and hosting across Alberta.',
+    keywords: 'NOX Studio, Calgary branding, Edmonton branding, Alberta branding agency, logo design Calgary, web design Calgary, graphic design Calgary, brand identity, website hosting',
     intro: 'For businesses that are done with templates, NOX Studio builds clear brands and fast websites as one system, so what you show the world matches how you work.',
     sections: [
       ['What NOX Studio does', [
@@ -51,7 +52,8 @@ const ventures = [
     summary: 'A workspace app for projects, documents, tasks and team chat, on the web and Android.',
     url: ARCHIVE, cta: 'Open NOX Archive',
     title: 'NOX Archive: projects, documents, tasks and team chat',
-    description: 'NOX Archive is a workspace app for projects, documents, tasks and team chat on the web and Android. Part of The NOX Projects.',
+    description: 'NOX Archive is a workspace for projects, documents and tasks on web and Android, and a simple alternative to Jira, Trello and Notion.',
+    keywords: 'NOX Archive, Jira alternative, Slack alternative, Trello alternative, Asana alternative, Notion alternative, Confluence alternative, project management app, task manager, sprint planning, burndown chart, team workspace, documents app',
     intro: 'NOX Archive brings documents, tasks and team conversation into one calm workspace, so context never gets lost between tools.',
     sections: [
       ['What you can do', [
@@ -68,6 +70,7 @@ const ventures = [
     url: null, cta: 'Website coming soon',
     title: 'NOX Afterhours: luxury streetwear for city nightlife',
     description: 'NOX Afterhours is a luxury streetwear label for clubbing and city nightlife: hoodies, tees, pants and more. Made for after hours.',
+    keywords: 'NOX Afterhours, luxury streetwear, Calgary streetwear, Edmonton streetwear, hoodies, sweatshirts, t-shirts, pants, joggers, nightlife fashion, clubwear, Alberta clothing brand',
     intro: 'NOX Afterhours is a luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. Its own website is coming soon.',
     sections: [
       ['Made for the night out', [
@@ -88,7 +91,7 @@ const faqs = [
 ];
 
 const aboutUs = [
-  'My name is Tanmay Malik, though some people call me Tan. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.',
+  'My name is Tanmay Malik, or Tan. I am a cybersecurity student and a software developer, and the founder of The NOX Projects.',
   'Those two things shape how I work. Studying security teaches me to ask how something can break before I trust that it works. Developing software lets me act on the answer and build it properly. I like both sides: taking a system apart to understand it, and putting one together that people can rely on.',
   'I do my best work at night. When the day winds down and the noise drops, I can think clearly, stay with a hard problem and follow it all the way through. Those are the hours when I am most focused and most productive.',
   'Night is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. I do not see that as separate from the work. Being out, meeting people and paying attention to what makes a place feel right all feed into what I make.',
@@ -158,7 +161,7 @@ const organization = {
 
 const nav = [['/ventures/studio/', 'Studio'], ['/ventures/archive/', 'Archive'], ['/ventures/afterhours/', 'Afterhours'], ['/about/', 'About'], ['/contact/', 'Contact']];
 
-function page({ path, title, description, image = 'og-projects', theme = 'projects', body, crumbs, graph = [], type = 'WebPage', noindex }) {
+function page({ path, title, description, keywords, image = 'og-projects', theme = 'projects', body, crumbs, graph = [], type = 'WebPage', noindex }) {
   const url = SITE + path;
   const schema = [
     organization,
@@ -174,7 +177,8 @@ function page({ path, title, description, image = 'og-projects', theme = 'projec
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large">
+${keywords ? `<meta name="keywords" content="${esc(keywords)}">
+` : ''}${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${NAME}">
@@ -195,7 +199,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=11">
+<link rel="stylesheet" href="/styles.css?v=12">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -218,7 +222,6 @@ ${body}
       <img src="/assets/projects-signature.svg" width="214" height="40" alt="${NAME}" loading="lazy">
       <p>Many projects. One name.</p>
       <a class="mail" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
-      <a class="mail" href="mailto:${EMAIL}">NOX Studio enquiries: ${EMAIL}</a>
       <p>Alberta based, serving Edmonton and Calgary.</p>
     </div>
     <nav aria-label="Ventures">
@@ -235,7 +238,9 @@ ${body}
       <a href="/about/">About</a>
       <a href="/nox/">The NOX brand</a>
       <a href="/contact/">Contact</a>
-      <a href="/terms/">Terms and privacy</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/terms/">Terms and conditions</a>
+      <a href="/cookies/">Cookie policy</a>
     </nav>
   </div>
 </footer>
@@ -260,6 +265,7 @@ const faqBlock = `<section class="section">
 
 out('index.html', page({
   path: '/',
+  keywords: 'The NOX Projects, NOX, NOX brand, Calgary branding, Edmonton branding, web design, luxury streetwear, hoodies, workspace app, Alberta',
   title: 'The NOX Projects: Calgary branding, web design and streetwear',
   description: 'Parent company of NOX Studio (Calgary branding, logo and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
   graph: [{ '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
@@ -307,8 +313,9 @@ for (const v of ventures) {
   const path = `/ventures/${v.slug}/`;
   const others = ventures.filter((o) => o !== v);
   out(`ventures/${v.slug}/index.html`, page({
-    path, title: v.title, description: v.description, image: `og-${v.slug}`, theme: v.slug,
+    path, title: v.title, description: v.description, keywords: v.keywords, image: `og-${v.slug}`, theme: v.slug,
     crumbs: [['Home', '/'], [v.name, path]],
+    graph: v.slug === 'archive' ? [{ '@type': 'SoftwareApplication', '@id': `${ARCHIVE}/#app`, name: 'NOX Archive', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', url: ARCHIVE, keywords: v.keywords, publisher: { '@id': orgId } }] : [],
     body: `<section class="band ${v.slug} lead">
   <div class="wrap split">
     <div class="copy">
@@ -331,18 +338,6 @@ ${v.sections.map(([heading, items]) => `<section class="section">
     </ul>
   </div>
 </section>`).join('\n')}
-${v.slug === 'archive' ? `<section class="section">
-  <div class="wrap narrow">
-    <h2>How NOX Archive compares</h2>
-    <p class="related"><a href="/jira-alternative/">Jira alternative</a> <a href="/slack-alternative/">Slack alternative</a> <a href="/alternatives/">All comparisons</a></p>
-  </div>
-</section>` : ''}
-${v.slug === 'studio' ? `<section class="section">
-  <div class="wrap narrow">
-    <h2>Start a project</h2>
-    <p>Tell NOX Studio what you are building: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-  </div>
-</section>` : ''}
 <section class="section alt">
   <div class="wrap">
     <h2>More from ${NAME}</h2>
@@ -376,18 +371,12 @@ out('about/index.html', page({
     <p>Each venture has its own audience, colours and voice. They share the name and the lowercase <em>nox</em> mark, and each is signed by ${NAME}.</p>
   </div>
 </section>
-<section class="section intro">
-  <div class="wrap narrow">
-    <h2>The ventures</h2>
-    <p>What each one does, what it offers and who it is for.</p>
-  </div>
-</section>
 ${ventures.map((v) => { const p = profiles[v.slug]; return `<section class="band ${v.slug} profile" aria-labelledby="v-${v.slug}">
   <div class="wrap">
     <div class="split">
       <div class="copy">
         <p class="kind">${v.kind}</p>
-        <h3 id="v-${v.slug}">${v.name}</h3>
+        <h2 id="v-${v.slug}">${v.name}</h2>
         <p class="line">${v.line}</p>
         ${p.text.map((t) => `<p>${t}</p>`).join('\n        ')}
         <div class="actions">
@@ -397,7 +386,7 @@ ${ventures.map((v) => { const p = profiles[v.slug]; return `<section class="band
       </div>
       <img class="lockup" src="/assets/${v.slug}.svg?v=3" width="520" height="320" alt="${v.name} logo" loading="lazy">
     </div>
-    <h4>${p.heading}</h4>
+    <h3>${p.heading}</h3>
     <ul class="services">
       ${p.items.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('\n      ')}
     </ul>
@@ -415,7 +404,7 @@ out('contact/index.html', page({
   <div class="wrap">
     <ul class="grid">
       <li class="card projects"><h2>${NAME}</h2><p>Alberta based, serving Edmonton and Calgary.</p><p><a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a></p><p><a href="${LINKEDIN}" rel="noopener">LinkedIn</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></p></li>
-      <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, graphic design and hosting.</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p><a href="${STUDIO}">noxstdio.com</a></p></li>
+      <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, graphic design and hosting.</p><p><a href="${STUDIO}">Visit NOX Studio</a></p></li>
       <li class="card archive"><h2>NOX Archive</h2><p>The workspace app for projects, documents, tasks and chat.</p><p><a href="${ARCHIVE}">Open NOX Archive</a></p></li>
       <li class="card afterhours"><h2>NOX Afterhours</h2><p>The luxury streetwear label.</p><p>Website coming soon.</p></li>
     </ul>
@@ -423,28 +412,24 @@ out('contact/index.html', page({
 </section>`,
 }));
 
-out('terms/index.html', page({
-  path: '/terms/',
-  title: 'Terms and Privacy | The NOX Projects',
-  description: 'The terms for using thenoxprojects.com and how this website handles your information.',
-  crumbs: [['Home', '/'], ['Terms and privacy', '/terms/']],
-  body: `${textHero('Terms and privacy', 'For thenoxprojects.com.')}
+const legalPages = legal({
+  name: NAME, domain: 'thenoxprojects.com', email: COMPANY_EMAIL, contactPerson: 'Tanmay Malik',
+  location: 'Alberta, Canada', ventures: ventures.map((v) => v.name), updated: DATE,
+});
+for (const d of legalPages) {
+  const path = `/${d.slug}/`;
+  out(`${d.slug}/index.html`, page({
+    path, title: `${d.title} | ${NAME}`, description: d.description,
+    crumbs: [['Home', '/'], [d.title, path]],
+    body: `${textHero(d.title, d.lead)}
 <section class="section">
-  <div class="wrap narrow">
-    <h2>Terms of use</h2>
-    <p>This website describes ${NAME} and its ventures. The information is provided as is and may change.</p>
-    <p>The NOX names, logos and artwork belong to ${NAME}. Other product names belong to their owners.</p>
-    <p>Links to other websites are there for convenience. Those sites, including NOX Archive, have their own terms and privacy policies.</p>
-    <h2>Privacy</h2>
-    <p>This website sets no cookies, runs no analytics or advertising trackers and has no forms or accounts.</p>
-    <p>Our hosting provider keeps standard server logs, such as IP address, browser and the pages requested, to run and protect the site.</p>
-    <p>If you email us, we receive your address and message and use them to reply.</p>
-    <h2>Contact</h2>
-    <p>Questions: <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>.</p>
+  <div class="wrap narrow legal">
+${d.html}
     <p>Last updated ${DATE}.</p>
   </div>
 </section>`,
-}));
+  }));
+}
 
 out('404.html', page({
   path: '/404.html', noindex: true,
@@ -557,78 +542,6 @@ const landing = [
     ],
   },
   {
-    slug: 'jira-alternative', venture: 'archive', nav: 'Jira alternative', service: 'NOX Archive',
-    title: 'Jira Alternative for Sprints and Docs | NOX Archive',
-    description: 'Looking for a simpler Jira alternative? NOX Archive keeps tasks, sprints, story points, burndown charts and documents together, with a free plan.',
-    h1: 'A simple Jira alternative with your documents built in',
-    lead: 'NOX Archive keeps tasks, sprints and the documents behind them in one calm workspace, on the web and Android.',
-    sections: [
-      ['Plan and track work', [
-        ['Sprints', 'Create sprints in a project backlog and plan what comes next.'],
-        ['Story points', 'Estimate work and see total, completed and remaining scope.'],
-        ['Burndown', 'Follow each sprint with a burndown chart in Insights.'],
-        ['Documents', 'Write, import and discuss documents inside the project they belong to.'],
-      ]],
-      ['What is free and what is not', [
-        ['Free plan', '3 projects, documents, tasks and sprints, and sync between web and Android.'],
-        ['Teams', 'Sending invitations and project chat are part of the paid plans, which are coming soon.'],
-        ['Try it first', 'The demo workspace fills your device with sample projects and sprints. No account needed.'],
-      ]],
-    ],
-    faqs: [
-      ['Is NOX Archive a free Jira alternative?', 'The free plan includes 3 projects with documents, tasks and sprints. Inviting others is part of the paid plans, which are not on sale yet.'],
-      ['Does NOX Archive have burndown charts?', 'Yes. Insights shows sprint burndowns from your story point changes.'],
-    ],
-    links: [['/slack-alternative/', 'Slack alternative'], ['/alternatives/', 'All comparisons']],
-    note: 'Jira is a trademark of Atlassian. The NOX Projects is not affiliated with or endorsed by Atlassian.',
-  },
-  {
-    slug: 'slack-alternative', venture: 'archive', nav: 'Slack alternative', service: 'NOX Archive',
-    title: 'Slack Alternative with Tasks and Docs | NOX Archive',
-    description: 'A Slack alternative that keeps team chat next to your projects, documents and tasks. NOX Archive chat is part of the paid plans, coming soon.',
-    h1: 'A Slack alternative that keeps chat next to the work',
-    lead: 'NOX Archive puts conversation beside your projects, documents and tasks. Chat is part of the paid plans, which are coming soon.',
-    sections: [
-      ['Chat beside your projects', [
-        ['Project chats', 'A conversation that lives with the project it is about.'],
-        ['Direct messages', 'Talk one to one with the people you work with.'],
-        ['Group chats', 'Standalone group conversations on team plans.'],
-        ['Tasks and documents', 'What you discuss sits next to what you have to do.'],
-      ]],
-      ['Availability', [
-        ['Today', 'The free plan has documents, tasks and sprints. It does not include chat.'],
-        ['Coming soon', 'Paid plans add project chats and direct messages.'],
-        ['Try it first', 'The demo workspace includes sample chats. No account needed.'],
-      ]],
-    ],
-    faqs: [
-      ['Is NOX Archive chat free?', 'No. Chat is part of the paid plans, which are coming soon. You can look around in the demo workspace now.'],
-      ['How is NOX Archive different from a chat app?', 'It is a workspace first: projects, documents and tasks, with conversation next to them.'],
-    ],
-    links: [['/jira-alternative/', 'Jira alternative'], ['/alternatives/', 'All comparisons']],
-    note: 'Slack is a trademark of Salesforce. The NOX Projects is not affiliated with or endorsed by Salesforce.',
-  },
-  {
-    slug: 'alternatives', venture: 'archive', nav: 'Alternatives', service: 'NOX Archive',
-    title: 'Alternatives to Slack, Jira, Trello and Notion | NOX Archive',
-    description: 'Comparing Slack, Jira, Trello, Asana, Notion or Confluence alternatives? See where NOX Archive fits: projects, documents, tasks and chat in one place.',
-    h1: 'Alternatives to Slack, Jira, Trello, Asana, Notion and Confluence',
-    lead: 'If your work is split between a chat app, a task tracker and a document tool, NOX Archive brings them into one workspace.',
-    sections: [
-      ['Which tool are you replacing?', [
-        ['Jira', 'For planning sprints: tasks, story points and burndown charts.'],
-        ['Trello and Asana', 'For tracking tasks and priorities inside projects.'],
-        ['Notion and Confluence', 'For writing and importing documents next to the work.'],
-        ['Slack', 'For team conversation beside projects. Chat is on paid plans, coming soon.'],
-      ]],
-    ],
-    faqs: [
-      ['Does NOX Archive replace all of these tools?', 'Not for everyone. It suits people who want projects, documents and tasks in one simple place. Chat and invitations are on paid plans that are not on sale yet.'],
-    ],
-    links: [['/jira-alternative/', 'Jira alternative'], ['/slack-alternative/', 'Slack alternative']],
-    note: 'Product names belong to their owners. The NOX Projects is not affiliated with or endorsed by any of them.',
-  },
-  {
     slug: 'nox', venture: 'projects', nav: 'The NOX brand', service: 'NOX',
     title: 'NOX Brand: Studio, Archive and Afterhours | The NOX Projects',
     description: 'NOX is a brand from Alberta covering NOX Studio (Calgary branding and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
@@ -671,7 +584,7 @@ for (const l of landing) {
       <h1>${l.h1}</h1>
       <p class="line">${l.lead}</p>
       <div class="actions">
-        ${studio ? `<a class="btn" href="mailto:${EMAIL}">Start a project</a>`
+        ${studio ? `<a class="btn" href="${STUDIO}">Visit NOX Studio</a>`
           : l.venture === 'archive' ? `<a class="btn" href="${ARCHIVE}">Try NOX Archive free</a>`
           : house ? '<a class="btn" href="/#ventures">See the ventures</a>'
           : '<span class="soon">Store coming soon</span>'}
@@ -702,7 +615,7 @@ ${l.sections.map(([heading, items]) => `<section class="section">
   }));
 }
 
-const paths = ['/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/', '/terms/'];
+const paths = ['/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/', '/privacy/', '/terms/', '/cookies/'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}
@@ -732,13 +645,19 @@ out('llms.txt', `${llmsHead}
 - [Contact](${SITE}/contact/): how to reach each venture
 ${ventures.map((v) => `- [${v.name}](${SITE}/ventures/${v.slug}/): ${v.summary}`).join('\n')}
 
-## Services, clothing and comparisons
+## Services and clothing
 
 ${landing.map((l) => `- [${l.nav}](${SITE}/${l.slug}/): ${l.description}`).join('\n')}
 
+## Also searched as
+
+NOX Archive is an option for people looking for a Jira, Trello or Notion alternative for projects, documents and tasks. Chat is part of its paid plans, which are coming soon.
+
 ## Optional
 
-- [Terms and privacy](${SITE}/terms/)
+- [Privacy policy](${SITE}/privacy/)
+- [Terms and conditions](${SITE}/terms/)
+- [Cookie policy](${SITE}/cookies/)
 - [Full text](${SITE}/llms-full.txt)
 `);
 out('llms-full.txt', `${llmsHead}
@@ -767,7 +686,7 @@ ${faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 ## Contact
 
 ${NAME}: ${COMPANY_EMAIL}
-NOX Studio: ${EMAIL}
+NOX Studio: ${STUDIO}
 Based in Alberta, serving Edmonton and Calgary.
 Founder: ${LINKEDIN} and ${INSTAGRAM}
 `);
@@ -784,7 +703,7 @@ ${ventures.map((v) => `- [${v.name}](${SITE}/ventures/${v.slug}/): ${v.summary}`
 - [Full text](${SITE}/llms-full.txt)
 
 Email: ${COMPANY_EMAIL}
-NOX Studio enquiries: ${EMAIL}
+NOX Studio: ${STUDIO}
 Based in Alberta, serving Edmonton and Calgary.
 `);
 
@@ -793,7 +712,7 @@ console.log('built', paths.length + 1, 'pages');
 const server = mcp({
   site: SITE, name: NAME,
   ventures: Object.fromEntries(ventures.map((v) => [v.slug, { name: v.name, kind: v.kind, summary: v.summary, page: `${SITE}/ventures/${v.slug}/`, ...(v.url ? { website: v.url } : {}) }])),
-  contact: { email: COMPANY_EMAIL, studioEnquiries: EMAIL, based: 'Alberta, serving Edmonton and Calgary', linkedin: LINKEDIN, instagram: INSTAGRAM },
+  contact: { email: COMPANY_EMAIL, based: 'Alberta, serving Edmonton and Calgary', linkedin: LINKEDIN, instagram: INSTAGRAM },
 });
 out('mcp.php', server.php);
 out('.well-known/mcp/server-card.json', server.card);

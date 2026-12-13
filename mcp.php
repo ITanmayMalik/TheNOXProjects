@@ -31,7 +31,6 @@ $data = json_decode(<<<'JSON'
  },
  "contact": {
   "email": "thenoxprojects@gmail.com",
-  "studioEnquiries": "info@noxstdio.com",
   "based": "Alberta, serving Edmonton and Calgary",
   "linkedin": "https://www.linkedin.com/in/tanmaymalik/",
   "instagram": "https://www.instagram.com/i_tanmaymalik/"

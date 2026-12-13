@@ -15,5 +15,5 @@
 - [Full text](https://thenoxprojects.com/llms-full.txt)
 
 Email: thenoxprojects@gmail.com
-NOX Studio enquiries: info@noxstdio.com
+NOX Studio: https://noxstdio.com
 Based in Alberta, serving Edmonton and Calgary.

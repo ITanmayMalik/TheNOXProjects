@@ -18,6 +18,8 @@ RewriteRule ^ https://thenoxprojects.com%{REQUEST_URI} [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^ https://thenoxprojects.com/%1 [R=301,L]
 RewriteRule (^|/)\.git - [F]
+# removed comparison pages
+RewriteRule ^(jira-alternative|slack-alternative|alternatives)(/.*)?$ https://thenoxprojects.com/ventures/archive/ [R=301,L]
 # Markdown for AI agents that ask for it
 RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^$ index.md [L]

@@ -119,51 +119,6 @@ Luxury streetwear for clubbing, city nights and everything after dark. The first
 - Unisex wear: Streetwear meant for anyone who keeps late hours.
 - Nightlife fashion: What you wear out, from the first club night to the ride home.
 
-## A simple Jira alternative with your documents built in
-
-NOX Archive keeps tasks, sprints and the documents behind them in one calm workspace, on the web and Android.
-
-### Plan and track work
-
-- Sprints: Create sprints in a project backlog and plan what comes next.
-- Story points: Estimate work and see total, completed and remaining scope.
-- Burndown: Follow each sprint with a burndown chart in Insights.
-- Documents: Write, import and discuss documents inside the project they belong to.
-
-### What is free and what is not
-
-- Free plan: 3 projects, documents, tasks and sprints, and sync between web and Android.
-- Teams: Sending invitations and project chat are part of the paid plans, which are coming soon.
-- Try it first: The demo workspace fills your device with sample projects and sprints. No account needed.
-
-## A Slack alternative that keeps chat next to the work
-
-NOX Archive puts conversation beside your projects, documents and tasks. Chat is part of the paid plans, which are coming soon.
-
-### Chat beside your projects
-
-- Project chats: A conversation that lives with the project it is about.
-- Direct messages: Talk one to one with the people you work with.
-- Group chats: Standalone group conversations on team plans.
-- Tasks and documents: What you discuss sits next to what you have to do.
-
-### Availability
-
-- Today: The free plan has documents, tasks and sprints. It does not include chat.
-- Coming soon: Paid plans add project chats and direct messages.
-- Try it first: The demo workspace includes sample chats. No account needed.
-
-## Alternatives to Slack, Jira, Trello, Asana, Notion and Confluence
-
-If your work is split between a chat app, a task tracker and a document tool, NOX Archive brings them into one workspace.
-
-### Which tool are you replacing?
-
-- Jira: For planning sprints: tasks, story points and burndown charts.
-- Trello and Asana: For tracking tasks and priorities inside projects.
-- Notion and Confluence: For writing and importing documents next to the work.
-- Slack: For team conversation beside projects. Chat is on paid plans, coming soon.
-
 ## NOX, the brand behind The NOX Projects
 
 NOX is Latin for night, and is said like "knocks". One name across design, software and clothing.
@@ -176,7 +131,7 @@ NOX is Latin for night, and is said like "knocks". One name across design, softw
 
 ## About us
 
-My name is Tanmay Malik, though some people call me Tan. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.
+My name is Tanmay Malik, or Tan. I am a cybersecurity student and a software developer, and the founder of The NOX Projects.
 
 Those two things shape how I work. Studying security teaches me to ask how something can break before I trust that it works. Developing software lets me act on the answer and build it properly. I like both sides: taking a system apart to understand it, and putting one together that people can rely on.
 
@@ -255,6 +210,6 @@ Nox is Latin for night.
 ## Contact
 
 The NOX Projects: thenoxprojects@gmail.com
-NOX Studio: info@noxstdio.com
+NOX Studio: https://noxstdio.com
 Based in Alberta, serving Edmonton and Calgary.
 Founder: https://www.linkedin.com/in/tanmaymalik/ and https://www.instagram.com/i_tanmaymalik/
