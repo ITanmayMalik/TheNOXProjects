@@ -139,3 +139,8 @@ footer .mail{display:inline-flex;align-items:center;min-height:44px;margin-top:8
 @media (max-width:420px){.brand img{height:30px}}
 .grid li.projects{background:var(--ink);color:var(--paper)}
 .grid li.projects a{color:var(--paper)}
+.legal h2{margin-top:40px}
+.legal h2:first-child{margin-top:0}
+.legal h3{margin:24px 0 8px}
+.legal p,.legal ul{margin-top:12px}
+.legal ul{padding-left:20px}
