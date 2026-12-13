@@ -131,7 +131,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -153,6 +153,7 @@ ${body}
     <div>
       <img src="/assets/projects-logo.svg" width="180" height="110" alt="${NAME}" loading="lazy">
       <p>Many projects. One name.</p>
+      <a class="mail" href="mailto:${EMAIL}">NOX Studio enquiries: ${EMAIL}</a>
     </div>
     <nav aria-label="Ventures">
       <h2>Ventures</h2>
@@ -368,6 +369,20 @@ ${faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 ## Contact
 
 NOX Studio: ${EMAIL}
+`);
+
+out('index.md', `${llmsHead}
+## Ventures
+
+${ventures.map((v) => `- [${v.name}](${SITE}/ventures/${v.slug}/): ${v.summary}`).join('\n')}
+
+## More
+
+- [About](${SITE}/about/)
+- [Contact](${SITE}/contact/)
+- [Full text](${SITE}/llms-full.txt)
+
+NOX Studio enquiries: ${EMAIL}
 `);
 
 console.log('built', paths.length + 1, 'pages');

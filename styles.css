@@ -101,3 +101,4 @@ footer nav a:hover{text-decoration:underline}
   @keyframes rise{from{transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+footer .mail{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;overflow-wrap:anywhere;color:var(--paper)}
