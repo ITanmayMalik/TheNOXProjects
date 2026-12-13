@@ -3,8 +3,9 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 AddType text/plain .txt
+AddType text/markdown .md
 AddType application/manifest+json .webmanifest
-AddCharset utf-8 .txt .xml .css .svg .webmanifest
+AddCharset utf-8 .txt .md .xml .css .svg .webmanifest
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -17,10 +18,17 @@ RewriteRule ^ https://thenoxprojects.com%{REQUEST_URI} [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^ https://thenoxprojects.com/%1 [R=301,L]
 RewriteRule (^|/)\.git - [F]
+# Markdown for AI agents that ask for it
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^$ index.md [L]
 </IfModule>
 
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
+Header append Vary Accept
+<FilesMatch "\.md$">
+Header set Cache-Control "no-store"
+</FilesMatch>
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set Strict-Transport-Security "max-age=31536000"
 Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'self'"

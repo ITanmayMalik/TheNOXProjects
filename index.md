@@ -1,0 +1,17 @@
+# The NOX Projects
+
+> The NOX Projects (also written "NOX Projects") is the parent company of NOX Studio, NOX Archive and NOX Afterhours. Many projects. One name.
+
+## Ventures
+
+- [NOX Studio](https://thenoxprojects.com/ventures/studio/): An Alberta design studio that builds brand identities and websites for small businesses and startups, as one connected system.
+- [NOX Archive](https://thenoxprojects.com/ventures/archive/): A workspace app for projects, documents, tasks and team chat, on the web and Android.
+- [NOX Afterhours](https://thenoxprojects.com/ventures/afterhours/): A streetwear label and after-hours bar.
+
+## More
+
+- [About](https://thenoxprojects.com/about/)
+- [Contact](https://thenoxprojects.com/contact/)
+- [Full text](https://thenoxprojects.com/llms-full.txt)
+
+NOX Studio enquiries: info@noxstdio.com
