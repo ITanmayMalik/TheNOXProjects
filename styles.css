@@ -163,7 +163,7 @@ footer .mail{display:inline-flex;align-items:center;min-height:32px;margin-top:4
 .compare .group th{background:#ece9e2;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:left}
 .compare .group span{position:sticky;left:12px}
 .compare td>span[aria-hidden]{font-size:18px;font-weight:700}
-.m-y{color:#1d6b35}.m-n{color:#9b2226}.m-q{color:#55565a}
+.m-y{color:#1d6b35}.m-n{color:#9b2226}.m-s{color:#7a5200}.m-q{color:#55565a}
 .compare sup{margin-left:2px;font-size:11px;color:#3d3e42}
 .footnotes{margin:16px 0 0;padding-left:20px;font-size:14px;color:var(--slate)}
 .pick{margin-top:32px}
