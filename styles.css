@@ -44,10 +44,13 @@ header nav a:hover,header nav a[aria-current]{color:var(--paper);border-bottom-c
 .line{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin:16px 0}
 .copy>p:not(.kind):not(.line){max-width:50ch;opacity:.86}
 
-.studio{background-color:#111;--accent:#ff5a36}
+.studio{background-color:#e9e3d6;--accent:#111111}
+.band.studio{color:#111111}
+.band.studio .btn:not(.ghost){color:#f5f3ef}
+.band.studio .btn.ghost{color:#111111}
 .archive{background-color:#203e2c;--accent:#b6d8a8}
 .afterhours{background-color:#0b0b0d;--accent:#ffb000}
-section.studio{background-image:linear-gradient(rgb(17 17 17 / .94),rgb(17 17 17 / .94)),url(/assets/pattern-studio.svg)}
+section.studio{background-image:linear-gradient(rgb(233 227 214 / .9),rgb(233 227 214 / .9)),url(/assets/pattern-studio.svg?v=3)}
 section.archive{background-image:linear-gradient(rgb(32 62 44 / .94),rgb(32 62 44 / .94)),url(/assets/pattern-archive.svg)}
 section.afterhours{background-image:linear-gradient(rgb(11 11 13 / .94),rgb(11 11 13 / .94)),url(/assets/pattern-afterhours.svg)}
 .band .kind,.band .soon{color:var(--accent)}
@@ -65,7 +68,7 @@ section.afterhours{background-image:linear-gradient(rgb(11 11 13 / .94),rgb(11 1
 .grid li h3{margin-bottom:10px}
 .grid li p{color:var(--slate);overflow-wrap:anywhere}
 .grid li p a,.grid li h3 a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
-.theme-studio .grid li{border-top-color:#ff5a36}
+.theme-studio .grid li{border-top-color:#111111}
 .theme-archive .grid li{border-top-color:#203e2c}
 .theme-afterhours .grid li{border-top-color:#ffb000}
 .list{list-style:none}
