@@ -131,7 +131,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -214,7 +214,7 @@ ${ventures.map((v) => `<section class="band ${v.slug}" aria-labelledby="h-${v.sl
         <a class="btn ghost" href="/ventures/${v.slug}/">About ${v.name}</a>
       </div>
     </div>
-    <img class="lockup" src="/assets/${v.slug}.svg" width="520" height="320" alt="${v.name} logo"${v.slug === 'studio' ? '' : ' loading="lazy"'}>
+    <img class="lockup" src="/assets/${v.slug}.svg?v=3" width="520" height="320" alt="${v.name} logo"${v.slug === 'studio' ? '' : ' loading="lazy"'}>
   </div>
 </section>`).join('\n')}
 </div>
@@ -238,7 +238,7 @@ for (const v of ventures) {
         ${action(v)}
       </div>
     </div>
-    <img class="lockup" src="/assets/${v.slug}.svg" width="520" height="320" alt="${v.name} logo">
+    <img class="lockup" src="/assets/${v.slug}.svg?v=3" width="520" height="320" alt="${v.name} logo">
   </div>
 </section>
 ${v.sections.map(([heading, items]) => `<section class="section">

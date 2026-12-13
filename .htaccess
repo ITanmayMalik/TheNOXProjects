@@ -26,7 +26,7 @@ Header set Strict-Transport-Security "max-age=31536000"
 Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'self'"
 Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "^$|\.html$">
-Header append Link "</sitemap.xml>; rel=\"sitemap\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+Header append Link "</sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate"
 </FilesMatch>
 </IfModule>
 
