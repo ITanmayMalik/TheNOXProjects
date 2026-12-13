@@ -2,6 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mcp } from './mcp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thenoxprojects.com';
@@ -10,6 +11,10 @@ const NAME = 'The NOX Projects';
 const STUDIO = 'https://noxstdio.com';
 const ARCHIVE = 'https://nox-archive-two.vercel.app';
 const EMAIL = 'info@noxstdio.com';
+const COMPANY_EMAIL = 'thenoxprojects@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/tanmaymalik/';
+const INSTAGRAM = 'https://www.instagram.com/i_tanmaymalik/';
+const AREAS = ['Calgary', 'Edmonton', 'Alberta'];
 
 const out = (file, text) => {
   const path = join(ROOT, file);
@@ -24,7 +29,7 @@ const ventures = [
     summary: 'An Alberta design studio that builds brand identities and websites for small businesses and startups, as one connected system.',
     url: STUDIO, cta: 'Visit NOX Studio',
     title: 'NOX Studio: Calgary branding, logo and web design',
-    description: 'NOX Studio is a Calgary design studio for branding, logo design, websites, graphic design and hosting across Alberta.',
+    description: 'NOX Studio is a Calgary and Edmonton design studio for branding, logo design, websites, graphic design and hosting across Alberta.',
     intro: 'For businesses that are done with templates, NOX Studio builds clear brands and fast websites as one system, so what you show the world matches how you work.',
     sections: [
       ['What NOX Studio does', [
@@ -90,6 +95,7 @@ const aboutUs = [
   'I also believe pressure makes diamonds. A tight deadline, a stubborn bug or an idea that refuses to come together is usually where the best result starts. I would rather stay with the difficulty than settle for the easy version.',
   'NOX is Latin for night, and that is why I chose it. It stands for the time of day when I do my best work, when I enjoy myself most and when I am at my most productive.',
   'The NOX Projects is where all of that comes together. Instead of squeezing every idea into one business, each one gets its own venture, with its own audience, look and voice. The shared name keeps them honest to the same standard, and leaves room for whatever comes next.',
+  'The NOX Projects is based in Alberta and works with Edmonton and Calgary.',
 ];
 
 const profiles = {
@@ -135,16 +141,18 @@ const profiles = {
 
 const services = [['branding-calgary', 'Branding in Calgary'], ['web-design-calgary', 'Web design in Calgary'], ['graphic-design-calgary', 'Graphic design in Calgary'], ['streetwear', 'Streetwear and hoodies']];
 
-const AREAS_SERVED = ['Calgary', 'Alberta'];
 const orgId = `${SITE}/#organization`;
 const organization = {
   '@type': 'Organization', '@id': orgId, name: NAME, alternateName: ['NOX Projects', 'NOX'], url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`, slogan: 'Many projects. One name.',
-  founder: { '@type': 'Person', name: 'Tanmay Malik', alternateName: 'Tan Malik', jobTitle: 'Software developer', url: `${SITE}/about/` },
+  founder: { '@type': 'Person', name: 'Tanmay Malik', alternateName: 'Tan Malik', jobTitle: 'Software developer', url: `${SITE}/about/`, sameAs: [LINKEDIN, INSTAGRAM] },
+  email: COMPANY_EMAIL, areaServed: AREAS,
+  address: { '@type': 'PostalAddress', addressRegion: 'AB', addressCountry: 'CA' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: COMPANY_EMAIL, availableLanguage: 'en' },
   description: faqs[0][1],
   subOrganization: ventures.map((v) => ({
     '@type': 'Organization', '@id': `${SITE}/ventures/${v.slug}/#organization`, name: v.name,
-    description: v.summary, ...(v.url ? { url: v.url } : {}), ...(v.slug === 'studio' ? { areaServed: AREAS_SERVED } : {}),
+    description: v.summary, ...(v.url ? { url: v.url } : {}), ...(v.slug === 'studio' ? { areaServed: AREAS } : {}),
   })),
 };
 
@@ -187,7 +195,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=10">
+<link rel="stylesheet" href="/styles.css?v=11">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -209,7 +217,9 @@ ${body}
     <div>
       <img src="/assets/projects-signature.svg" width="214" height="40" alt="${NAME}" loading="lazy">
       <p>Many projects. One name.</p>
+      <a class="mail" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
       <a class="mail" href="mailto:${EMAIL}">NOX Studio enquiries: ${EMAIL}</a>
+      <p>Alberta based, serving Edmonton and Calgary.</p>
     </div>
     <nav aria-label="Ventures">
       <h2>Ventures</h2>
@@ -225,6 +235,7 @@ ${body}
       <a href="/about/">About</a>
       <a href="/nox/">The NOX brand</a>
       <a href="/contact/">Contact</a>
+      <a href="/terms/">Terms and privacy</a>
     </nav>
   </div>
 </footer>
@@ -283,7 +294,7 @@ ${ventures.map((v) => `<section class="band ${v.slug}" aria-labelledby="h-${v.sl
 <section class="section">
   <div class="wrap">
     <h2>Calgary branding, web design and streetwear</h2>
-    <p class="lede">From logo design and websites for Calgary and Alberta businesses to hoodies, pants and tees for late nights.</p>
+    <p class="lede">From logo design and websites for Calgary, Edmonton and Alberta businesses to hoodies, pants and tees for late nights.</p>
     <ul class="grid">
       ${services.map(([slug, label]) => `<li><h3><a href="/${slug}/">${label}</a></h3></li>`).join('\n      ')}
     </ul>
@@ -360,6 +371,7 @@ out('about/index.html', page({
   <div class="wrap narrow panel">
     <h2>About us</h2>
     ${aboutUs.map((p) => `<p>${p}</p>`).join('\n    ')}
+    <p><a href="${LINKEDIN}" rel="me noopener">Tanmay Malik on LinkedIn</a> · <a href="${INSTAGRAM}" rel="me noopener">Instagram</a></p>
     <h2>How it fits together</h2>
     <p>Each venture has its own audience, colours and voice. They share the name and the lowercase <em>nox</em> mark, and each is signed by ${NAME}.</p>
   </div>
@@ -402,10 +414,34 @@ out('contact/index.html', page({
 <section class="section">
   <div class="wrap">
     <ul class="grid">
+      <li class="card projects"><h2>${NAME}</h2><p>Alberta based, serving Edmonton and Calgary.</p><p><a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a></p><p><a href="${LINKEDIN}" rel="noopener">LinkedIn</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></p></li>
       <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, graphic design and hosting.</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p><a href="${STUDIO}">noxstdio.com</a></p></li>
       <li class="card archive"><h2>NOX Archive</h2><p>The workspace app for projects, documents, tasks and chat.</p><p><a href="${ARCHIVE}">Open NOX Archive</a></p></li>
       <li class="card afterhours"><h2>NOX Afterhours</h2><p>The luxury streetwear label.</p><p>Website coming soon.</p></li>
     </ul>
+  </div>
+</section>`,
+}));
+
+out('terms/index.html', page({
+  path: '/terms/',
+  title: 'Terms and Privacy | The NOX Projects',
+  description: 'The terms for using thenoxprojects.com and how this website handles your information.',
+  crumbs: [['Home', '/'], ['Terms and privacy', '/terms/']],
+  body: `${textHero('Terms and privacy', 'For thenoxprojects.com.')}
+<section class="section">
+  <div class="wrap narrow">
+    <h2>Terms of use</h2>
+    <p>This website describes ${NAME} and its ventures. The information is provided as is and may change.</p>
+    <p>The NOX names, logos and artwork belong to ${NAME}. Other product names belong to their owners.</p>
+    <p>Links to other websites are there for convenience. Those sites, including NOX Archive, have their own terms and privacy policies.</p>
+    <h2>Privacy</h2>
+    <p>This website sets no cookies, runs no analytics or advertising trackers and has no forms or accounts.</p>
+    <p>Our hosting provider keeps standard server logs, such as IP address, browser and the pages requested, to run and protect the site.</p>
+    <p>If you email us, we receive your address and message and use them to reply.</p>
+    <h2>Contact</h2>
+    <p>Questions: <a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>.</p>
+    <p>Last updated ${DATE}.</p>
   </div>
 </section>`,
 }));
@@ -419,14 +455,13 @@ out('404.html', page({
 }));
 
 
-const AREAS = ['Calgary', 'Alberta'];
 const landing = [
   {
     slug: 'branding-calgary', venture: 'studio', nav: 'Branding in Calgary', service: 'Branding and logo design',
     title: 'Branding and Logo Design in Calgary | NOX Studio',
     description: 'Calgary branding and logo design from NOX Studio: brand identity, colour, typography, guidelines and social kits for businesses and startups in Alberta.',
     h1: 'Branding and logo design in Calgary',
-    lead: 'NOX Studio builds brand identities for small businesses and startups in Calgary and across Alberta.',
+    lead: 'NOX Studio builds brand identities for small businesses and startups in Calgary, Edmonton and across Alberta.',
     sections: [
       ['Brand identity services', [
         ['Logo design', 'Primary logos, secondary marks, symbols and wordmarks that stay clear on a storefront, a hoodie or a phone screen.'],
@@ -443,7 +478,7 @@ const landing = [
       ]],
     ],
     faqs: [
-      ['Do you offer logo design in Calgary?', 'Yes. NOX Studio designs logos and full brand identities for businesses in Calgary and across Alberta.'],
+      ['Do you offer logo design in Calgary?', 'Yes. NOX Studio designs logos and full brand identities for businesses in Calgary, Edmonton and across Alberta.'],
       ['What does a brand identity include?', 'Logos, a type system, a colour palette, visual direction, brand guidelines and social media kits.'],
       ['Can you rebrand an existing business?', 'Yes. We start with what your business stands for, keep what works and rebuild what does not.'],
     ],
@@ -453,7 +488,7 @@ const landing = [
     title: 'Web Design and Development in Calgary | NOX Studio',
     description: 'Calgary web design from NOX Studio: fast custom websites, responsive development, SEO foundations and managed hosting for Alberta businesses.',
     h1: 'Web design and development in Calgary',
-    lead: 'Fast, custom websites for businesses in Calgary and across Alberta, built on your brand and easy to edit.',
+    lead: 'Fast, custom websites for businesses in Calgary, Edmonton and across Alberta, built on your brand and easy to edit.',
     sections: [
       ['Website services', [
         ['Custom web design', 'Interface and experience design made for your business, not a recycled template.'],
@@ -471,7 +506,7 @@ const landing = [
     faqs: [
       ['How much of the website do I own?', 'You own what we build and you will know how it works.'],
       ['Do you host websites?', 'Yes. NOX Studio offers managed hosting with security monitoring, weekly backups and direct support.'],
-      ['Do you work outside Calgary?', 'Yes. NOX Studio works with businesses across Alberta and further afield.'],
+      ['Do you work outside Calgary?', 'Yes. NOX Studio works with businesses in Edmonton, across Alberta and further afield.'],
     ],
   },
   {
@@ -479,7 +514,7 @@ const landing = [
     title: 'Graphic, Print and Social Design in Calgary | NOX Studio',
     description: 'Calgary graphic design from NOX Studio: flyers, posters, business cards, apparel graphics, social content and video editing for Alberta businesses.',
     h1: 'Graphic design in Calgary',
-    lead: 'Print, social and presentation design that looks like you, for businesses in Calgary and across Alberta.',
+    lead: 'Print, social and presentation design that looks like you, for businesses in Calgary, Edmonton and across Alberta.',
     sections: [
       ['Design services', [
         ['Print design', 'Flyers, posters, business cards, menus, signage, stickers and packaging.'],
@@ -601,7 +636,7 @@ const landing = [
     lead: 'NOX is Latin for night, and is said like "knocks". One name across design, software and clothing.',
     sections: [
       ['The NOX family', [
-        ['NOX Studio', 'Branding, logo design, websites and graphic design for Calgary and Alberta businesses.'],
+        ['NOX Studio', 'Branding, logo design, websites and graphic design for Calgary, Edmonton and Alberta businesses.'],
         ['NOX Archive', 'A workspace app for projects, documents and tasks.'],
         ['NOX Afterhours', 'Luxury streetwear for people who enjoy the city at night.'],
       ]],
@@ -667,7 +702,7 @@ ${l.sections.map(([heading, items]) => `<section class="section">
   }));
 }
 
-const paths = ['/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/'];
+const paths = ['/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/', '/terms/'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}
@@ -703,6 +738,7 @@ ${landing.map((l) => `- [${l.nav}](${SITE}/${l.slug}/): ${l.description}`).join(
 
 ## Optional
 
+- [Terms and privacy](${SITE}/terms/)
 - [Full text](${SITE}/llms-full.txt)
 `);
 out('llms-full.txt', `${llmsHead}
@@ -730,7 +766,10 @@ ${faqs.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 
 ## Contact
 
+${NAME}: ${COMPANY_EMAIL}
 NOX Studio: ${EMAIL}
+Based in Alberta, serving Edmonton and Calgary.
+Founder: ${LINKEDIN} and ${INSTAGRAM}
 `);
 
 out('index.md', `${llmsHead}
@@ -744,7 +783,17 @@ ${ventures.map((v) => `- [${v.name}](${SITE}/ventures/${v.slug}/): ${v.summary}`
 - [Contact](${SITE}/contact/)
 - [Full text](${SITE}/llms-full.txt)
 
+Email: ${COMPANY_EMAIL}
 NOX Studio enquiries: ${EMAIL}
+Based in Alberta, serving Edmonton and Calgary.
 `);
 
 console.log('built', paths.length + 1, 'pages');
+
+const server = mcp({
+  site: SITE, name: NAME,
+  ventures: Object.fromEntries(ventures.map((v) => [v.slug, { name: v.name, kind: v.kind, summary: v.summary, page: `${SITE}/ventures/${v.slug}/`, ...(v.url ? { website: v.url } : {}) }])),
+  contact: { email: COMPANY_EMAIL, studioEnquiries: EMAIL, based: 'Alberta, serving Edmonton and Calgary', linkedin: LINKEDIN, instagram: INSTAGRAM },
+});
+out('mcp.php', server.php);
+out('.well-known/mcp/server-card.json', server.card);
