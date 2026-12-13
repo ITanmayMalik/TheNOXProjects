@@ -50,13 +50,55 @@ NOX Afterhours is a streetwear label and an after-hours bar under one name. Its 
 - The label: Streetwear made for after hours. Wear the night.
 - The bar: An after-hours room. The house rule: be good to the room.
 
-## About the founder
+## About us
 
-I do my best work after dark. When the day winds down and the noise drops, I find the focus to think clearly, design carefully and build things properly. Night is when I am most productive.
+My name is Tan Malik. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.
 
-It is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. Ideas tend to arrive there as readily as they do at a desk.
+Those two things shape how I work. Studying security teaches me to ask how something can break before I trust that it works. Developing software lets me act on the answer and build it properly. I like both sides: taking a system apart to understand it, and putting one together that people can rely on.
 
-That is why the company is called NOX, Latin for night. It is a name for the hours I work best and enjoy most, and every venture under it carries a part of that: NOX Studio builds, NOX Archive organises and NOX Afterhours goes out.
+I do my best work at night. When the day winds down and the noise drops, I can think clearly, stay with a hard problem and follow it all the way through. Those are the hours when I am most focused and most productive.
+
+Night is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. I do not see that as separate from the work. Being out, meeting people and paying attention to what makes a place feel right all feed into what I make.
+
+I also believe pressure makes diamonds. A tight deadline, a stubborn bug or an idea that refuses to come together is usually where the best result starts. I would rather stay with the difficulty than settle for the easy version.
+
+NOX is Latin for night, and that is why I chose it. It stands for the time of day when I do my best work, when I enjoy myself most and when I am at my most productive.
+
+The NOX Projects is where all of that comes together. Instead of squeezing every idea into one business, each one gets its own venture, with its own audience, look and voice. The shared name keeps them honest to the same standard, and leaves room for whatever comes next.
+
+## The ventures in detail
+
+### NOX Studio
+
+NOX Studio is an Alberta design studio that builds brand identities and websites as one connected system. It works with small and mid-size businesses that are ready to look more professional, and with startups that need speed and clarity.
+
+A project runs in four steps: discovery, strategy, design and result. You work directly with a small team, and you own what gets made.
+
+- Branding: Primary and secondary logos, type system and colour palette, visual direction, brand guidelines and social media kits.
+- Websites: Custom interface design, responsive development, content management, search foundations and performance tuning.
+- Graphic design: Social content, print design, content strategy, a monthly content calendar and video editing.
+- Managed hosting: Hosting, security monitoring, weekly backups, speed audits and direct support.
+
+### NOX Archive
+
+NOX Archive is a workspace app for the web and Android. It keeps documents, tasks and team conversation in one place, so the context behind a project stays next to the work instead of being spread across separate tools.
+
+It is software you use yourself, not a design or consulting service.
+
+- Projects: Create a project and keep everything that belongs to it together.
+- Documents: Write, import and discuss documents inside their project.
+- Tasks: Plan tasks, sprints and priorities, and see what is next.
+- Team chat: Talk with your team next to the work.
+- Web and Android: Sign in to keep your work with you on both.
+
+### NOX Afterhours
+
+NOX Afterhours is a streetwear label and an after-hours bar under one name. It is the side of NOX that belongs to the night out: what you wear and where you end up.
+
+Its website is still to come. Products, prices, opening hours and location have not been announced.
+
+- Streetwear label: Clothing made for after hours. Wear the night.
+- After-hours bar: A room for late nights, with one house rule: be good to the room.
 
 ## Questions and answers
 
@@ -75,6 +117,10 @@ NOX Archive is a workspace app for projects, documents, tasks and team chat, on 
 ### What is NOX Afterhours?
 
 NOX Afterhours is a streetwear label and after-hours bar.
+
+### Who founded The NOX Projects?
+
+The NOX Projects was founded by Tan Malik, a cybersecurity student and software developer.
 
 ### What does the name NOX mean?
 

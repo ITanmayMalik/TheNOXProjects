@@ -78,19 +78,66 @@ const faqs = [
   ['What is NOX Studio?', ventures[0].summary.replace(/^An/, 'NOX Studio is an')],
   ['What is NOX Archive?', 'NOX Archive is a workspace app for projects, documents, tasks and team chat, on the web and Android.'],
   ['What is NOX Afterhours?', 'NOX Afterhours is a streetwear label and after-hours bar.'],
+  ['Who founded The NOX Projects?', 'The NOX Projects was founded by Tan Malik, a cybersecurity student and software developer.'],
   ['What does the name NOX mean?', 'Nox is Latin for night.'],
 ];
 
-const aboutMe = [
-  'I do my best work after dark. When the day winds down and the noise drops, I find the focus to think clearly, design carefully and build things properly. Night is when I am most productive.',
-  'It is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. Ideas tend to arrive there as readily as they do at a desk.',
-  'That is why the company is called NOX, Latin for night. It is a name for the hours I work best and enjoy most, and every venture under it carries a part of that: NOX Studio builds, NOX Archive organises and NOX Afterhours goes out.',
+const aboutUs = [
+  'My name is Tan Malik. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.',
+  'Those two things shape how I work. Studying security teaches me to ask how something can break before I trust that it works. Developing software lets me act on the answer and build it properly. I like both sides: taking a system apart to understand it, and putting one together that people can rely on.',
+  'I do my best work at night. When the day winds down and the noise drops, I can think clearly, stay with a hard problem and follow it all the way through. Those are the hours when I am most focused and most productive.',
+  'Night is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. I do not see that as separate from the work. Being out, meeting people and paying attention to what makes a place feel right all feed into what I make.',
+  'I also believe pressure makes diamonds. A tight deadline, a stubborn bug or an idea that refuses to come together is usually where the best result starts. I would rather stay with the difficulty than settle for the easy version.',
+  'NOX is Latin for night, and that is why I chose it. It stands for the time of day when I do my best work, when I enjoy myself most and when I am at my most productive.',
+  'The NOX Projects is where all of that comes together. Instead of squeezing every idea into one business, each one gets its own venture, with its own audience, look and voice. The shared name keeps them honest to the same standard, and leaves room for whatever comes next.',
 ];
+
+const profiles = {
+  studio: {
+    text: [
+      'NOX Studio is an Alberta design studio that builds brand identities and websites as one connected system. It works with small and mid-size businesses that are ready to look more professional, and with startups that need speed and clarity.',
+      'A project runs in four steps: discovery, strategy, design and result. You work directly with a small team, and you own what gets made.',
+    ],
+    heading: 'Services',
+    items: [
+      ['Branding', 'Primary and secondary logos, type system and colour palette, visual direction, brand guidelines and social media kits.'],
+      ['Websites', 'Custom interface design, responsive development, content management, search foundations and performance tuning.'],
+      ['Graphic design', 'Social content, print design, content strategy, a monthly content calendar and video editing.'],
+      ['Managed hosting', 'Hosting, security monitoring, weekly backups, speed audits and direct support.'],
+    ],
+  },
+  archive: {
+    text: [
+      'NOX Archive is a workspace app for the web and Android. It keeps documents, tasks and team conversation in one place, so the context behind a project stays next to the work instead of being spread across separate tools.',
+      'It is software you use yourself, not a design or consulting service.',
+    ],
+    heading: 'What it does',
+    items: [
+      ['Projects', 'Create a project and keep everything that belongs to it together.'],
+      ['Documents', 'Write, import and discuss documents inside their project.'],
+      ['Tasks', 'Plan tasks, sprints and priorities, and see what is next.'],
+      ['Team chat', 'Talk with your team next to the work.'],
+      ['Web and Android', 'Sign in to keep your work with you on both.'],
+    ],
+  },
+  afterhours: {
+    text: [
+      'NOX Afterhours is a streetwear label and an after-hours bar under one name. It is the side of NOX that belongs to the night out: what you wear and where you end up.',
+      'Its website is still to come. Products, prices, opening hours and location have not been announced.',
+    ],
+    heading: 'What it is',
+    items: [
+      ['Streetwear label', 'Clothing made for after hours. Wear the night.'],
+      ['After-hours bar', 'A room for late nights, with one house rule: be good to the room.'],
+    ],
+  },
+};
 
 const orgId = `${SITE}/#organization`;
 const organization = {
   '@type': 'Organization', '@id': orgId, name: NAME, alternateName: 'NOX Projects', url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`, slogan: 'Many projects. One name.',
+  founder: { '@type': 'Person', name: 'Tan Malik', jobTitle: 'Software developer', url: `${SITE}/about/` },
   description: faqs[0][1],
   subOrganization: ventures.map((v) => ({
     '@type': 'Organization', '@id': `${SITE}/ventures/${v.slug}/#organization`, name: v.name,
@@ -137,7 +184,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=6">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -266,7 +313,7 @@ ${v.slug === 'studio' ? `<section class="section">
   <div class="wrap">
     <h2>More from ${NAME}</h2>
     <ul class="grid">
-      ${others.map((o) => `<li><h3><a href="/ventures/${o.slug}/">${o.name}</a></h3><p>${o.summary}</p></li>`).join('\n      ')}
+      ${others.map((o) => `<li class="card ${o.slug}"><h3><a href="/ventures/${o.slug}/">${o.name}</a></h3><p>${o.summary}</p></li>`).join('\n      ')}
     </ul>
   </div>
 </section>`,
@@ -283,23 +330,44 @@ const textHero = (h1, lead) => `<section class="hero compact">
 out('about/index.html', page({
   path: '/about/', type: 'AboutPage',
   title: 'About The NOX Projects',
-  description: 'About the founder of The NOX Projects, why it is named after the night, and how NOX Studio, NOX Archive and NOX Afterhours fit together.',
+  description: 'About Tan Malik, founder of The NOX Projects, and what NOX Studio, NOX Archive and NOX Afterhours each do.',
   crumbs: [['Home', '/'], ['About', '/about/']],
   body: `${textHero('One name, many projects.', `${NAME} is the parent company of NOX Studio, NOX Archive and NOX Afterhours.`)}
-<section class="section">
-  <div class="wrap narrow">
-    <h2>About me</h2>
-    ${aboutMe.map((p) => `<p>${p}</p>`).join('\n    ')}
+<section class="section patterned">
+  <div class="wrap narrow panel">
+    <h2>About us</h2>
+    ${aboutUs.map((p) => `<p>${p}</p>`).join('\n    ')}
     <h2>How it fits together</h2>
     <p>Each venture has its own audience, colours and voice. They share the name and the lowercase <em>nox</em> mark, and each is signed by ${NAME}.</p>
-    <h2>The name</h2>
-    <p>Nox is Latin for night.</p>
+  </div>
+</section>
+<section class="section intro">
+  <div class="wrap narrow">
     <h2>The ventures</h2>
-    <ul class="list">
-      ${ventures.map((v) => `<li><a href="/ventures/${v.slug}/">${v.name}</a>: ${v.summary}</li>`).join('\n      ')}
+    <p>What each one does, what it offers and who it is for.</p>
+  </div>
+</section>
+${ventures.map((v) => { const p = profiles[v.slug]; return `<section class="band ${v.slug} profile" aria-labelledby="v-${v.slug}">
+  <div class="wrap">
+    <div class="split">
+      <div class="copy">
+        <p class="kind">${v.kind}</p>
+        <h3 id="v-${v.slug}">${v.name}</h3>
+        <p class="line">${v.line}</p>
+        ${p.text.map((t) => `<p>${t}</p>`).join('\n        ')}
+        <div class="actions">
+          ${action(v)}
+          <a class="btn ghost" href="/ventures/${v.slug}/">More on ${v.name}</a>
+        </div>
+      </div>
+      <img class="lockup" src="/assets/${v.slug}.svg?v=3" width="520" height="320" alt="${v.name} logo" loading="lazy">
+    </div>
+    <h4>${p.heading}</h4>
+    <ul class="services">
+      ${p.items.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('\n      ')}
     </ul>
   </div>
-</section>`,
+</section>`; }).join('\n')}`,
 }));
 
 out('contact/index.html', page({
@@ -311,9 +379,9 @@ out('contact/index.html', page({
 <section class="section">
   <div class="wrap">
     <ul class="grid">
-      <li><h2>NOX Studio</h2><p>Branding, websites, graphic design and hosting.</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p><a href="${STUDIO}">noxstdio.com</a></p></li>
-      <li><h2>NOX Archive</h2><p>The workspace app for projects, documents, tasks and chat.</p><p><a href="${ARCHIVE}">Open NOX Archive</a></p></li>
-      <li><h2>NOX Afterhours</h2><p>The streetwear label and after-hours bar.</p><p>Website coming soon.</p></li>
+      <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, graphic design and hosting.</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p><a href="${STUDIO}">noxstdio.com</a></p></li>
+      <li class="card archive"><h2>NOX Archive</h2><p>The workspace app for projects, documents, tasks and chat.</p><p><a href="${ARCHIVE}">Open NOX Archive</a></p></li>
+      <li class="card afterhours"><h2>NOX Afterhours</h2><p>The streetwear label and after-hours bar.</p><p>Website coming soon.</p></li>
     </ul>
   </div>
 </section>`,
@@ -353,7 +421,7 @@ out('llms.txt', `${llmsHead}
 ## Pages
 
 - [Home](${SITE}/): the company and its ventures
-- [About](${SITE}/about/): how the ventures fit together
+- [About](${SITE}/about/): the founder, and what each venture does
 - [Contact](${SITE}/contact/): how to reach each venture
 ${ventures.map((v) => `- [${v.name}](${SITE}/ventures/${v.slug}/): ${v.summary}`).join('\n')}
 
@@ -370,9 +438,13 @@ ${v.intro}
 ${v.url ? `\nWebsite: ${v.url}\n` : ''}
 ${v.sections.map(([h, items]) => `### ${h}\n\n${items.map(([t, d]) => `- ${t}: ${d}`).join('\n')}`).join('\n\n')}
 `).join('\n')}
-## About the founder
+## About us
 
-${aboutMe.join('\n\n')}
+${aboutUs.join('\n\n')}
+
+## The ventures in detail
+
+${ventures.map((v) => `### ${v.name}\n\n${profiles[v.slug].text.join('\n\n')}\n\n${profiles[v.slug].items.map(([t, d]) => `- ${t}: ${d}`).join('\n')}`).join('\n\n')}
 
 ## Questions and answers
 
