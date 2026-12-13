@@ -36,19 +36,143 @@ Website: https://nox-archive-two.vercel.app
 
 - Documents: Write, import and discuss documents in the context of the project they belong to.
 - Tasks: Plan tasks, sprints and priorities, and see what is next at a glance.
-- Chat: Talk with your team next to the work, not in a separate app.
+- Chat: Talk with your team next to the work. Part of the paid plans, which are coming soon.
 - Sync: Sign in to keep your work with you across the web and Android.
 
 ## NOX Afterhours
 
-Streetwear and after-hours bar. Made for after hours.
+Luxury streetwear. Made for after hours.
 
-NOX Afterhours is a streetwear label and an after-hours bar under one name. Its own website is coming soon.
+NOX Afterhours is a luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. Its own website is coming soon.
 
-### Two sides of the night
+### Made for the night out
 
-- The label: Streetwear made for after hours. Wear the night.
-- The bar: An after-hours room. The house rule: be good to the room.
+- Luxury streetwear: Streetwear with a luxury feel. Wear the night.
+- City nightlife: For club nights, crossing town and everything that happens after dark.
+
+## Branding and logo design in Calgary
+
+NOX Studio builds brand identities for small businesses and startups in Calgary and across Alberta.
+
+### Brand identity services
+
+- Logo design: Primary logos, secondary marks, symbols and wordmarks that stay clear on a storefront, a hoodie or a phone screen.
+- Visual identity: Colour palettes, typography and visual direction that make your business recognisable.
+- Brand guidelines: A practical rulebook so your logo, colours and type stay consistent everywhere.
+- Brand strategy: Who you serve, what you stand for and how you should sound, decided before anything is drawn.
+- Rebranding: A refresh or a full rebrand for a business that has outgrown its template.
+- Social media kits: Profile pictures, covers, post and story templates that match your brand.
+
+### Who we brand
+
+- Small businesses: Calgary shops, trades, cafes, studios and service companies ready to look established.
+- Startups: Alberta founders who need a logo, identity and launch assets quickly and clearly.
+- Clothing brands: Apparel and streetwear labels that need a mark that works on tags, prints and packaging.
+
+## Web design and development in Calgary
+
+Fast, custom websites for businesses in Calgary and across Alberta, built on your brand and easy to edit.
+
+### Website services
+
+- Custom web design: Interface and experience design made for your business, not a recycled template.
+- Responsive development: Websites that work on phones, tablets and desktops.
+- Content management: Edit your own text and images without a developer.
+- SEO foundations: Page titles, structure, sitemaps and structured data so search engines can read your site.
+- Performance: Lean pages that load quickly.
+
+### Managed website hosting
+
+- Hosting: We keep your website live so you can run your business.
+- Security: Security monitoring and weekly backups.
+- Support: Speed audits and direct support from the people who built it.
+
+## Graphic design in Calgary
+
+Print, social and presentation design that looks like you, for businesses in Calgary and across Alberta.
+
+### Design services
+
+- Print design: Flyers, posters, business cards, menus, signage, stickers and packaging.
+- Apparel graphics: Prints, labels and hang tags for hoodies, T-shirts, sweatshirts, pants, hats and tote bags.
+- Social media design: Posts, stories, covers and ad graphics.
+- Content strategy: A monthly content calendar so you always know what goes out next.
+- Video editing: Short edits for social channels.
+- Presentations: Pitch decks and slides that match your brand.
+
+## NOX Afterhours luxury streetwear: hoodies, pants and more
+
+Luxury streetwear for clubbing, city nights and everything after dark. The first products and prices are still to be announced.
+
+### The clothing
+
+- Hoodies: Pullover and zip hoodies for cold Calgary nights.
+- T-shirts: Graphic tees in the colours of the night.
+- Sweatshirts: Crewneck sweatshirts to layer when the temperature drops.
+- Pants: Sweatpants, joggers, cargo pants and everyday pants for the late shift.
+- Outerwear: Jackets and layers for getting from one place to the next.
+- Accessories: Hats, beanies, tote bags and stickers.
+
+### The style
+
+- Night streetwear: Dark, simple pieces with a hang tag mark you can spot.
+- Unisex wear: Streetwear meant for anyone who keeps late hours.
+- Nightlife fashion: What you wear out, from the first club night to the ride home.
+
+## A simple Jira alternative with your documents built in
+
+NOX Archive keeps tasks, sprints and the documents behind them in one calm workspace, on the web and Android.
+
+### Plan and track work
+
+- Sprints: Create sprints in a project backlog and plan what comes next.
+- Story points: Estimate work and see total, completed and remaining scope.
+- Burndown: Follow each sprint with a burndown chart in Insights.
+- Documents: Write, import and discuss documents inside the project they belong to.
+
+### What is free and what is not
+
+- Free plan: 3 projects, documents, tasks and sprints, and sync between web and Android.
+- Teams: Sending invitations and project chat are part of the paid plans, which are coming soon.
+- Try it first: The demo workspace fills your device with sample projects and sprints. No account needed.
+
+## A Slack alternative that keeps chat next to the work
+
+NOX Archive puts conversation beside your projects, documents and tasks. Chat is part of the paid plans, which are coming soon.
+
+### Chat beside your projects
+
+- Project chats: A conversation that lives with the project it is about.
+- Direct messages: Talk one to one with the people you work with.
+- Group chats: Standalone group conversations on team plans.
+- Tasks and documents: What you discuss sits next to what you have to do.
+
+### Availability
+
+- Today: The free plan has documents, tasks and sprints. It does not include chat.
+- Coming soon: Paid plans add project chats and direct messages.
+- Try it first: The demo workspace includes sample chats. No account needed.
+
+## Alternatives to Slack, Jira, Trello, Asana, Notion and Confluence
+
+If your work is split between a chat app, a task tracker and a document tool, NOX Archive brings them into one workspace.
+
+### Which tool are you replacing?
+
+- Jira: For planning sprints: tasks, story points and burndown charts.
+- Trello and Asana: For tracking tasks and priorities inside projects.
+- Notion and Confluence: For writing and importing documents next to the work.
+- Slack: For team conversation beside projects. Chat is on paid plans, coming soon.
+
+## NOX, the brand behind The NOX Projects
+
+NOX is Latin for night, and is said like "knocks". One name across design, software and clothing.
+
+### The NOX family
+
+- NOX Studio: Branding, logo design, websites and graphic design for Calgary and Alberta businesses.
+- NOX Archive: A workspace app for projects, documents and tasks.
+- NOX Afterhours: Luxury streetwear for people who enjoy the city at night.
 
 ## About us
 
@@ -88,17 +212,17 @@ It is software you use yourself, not a design or consulting service.
 - Projects: Create a project and keep everything that belongs to it together.
 - Documents: Write, import and discuss documents inside their project.
 - Tasks: Plan tasks, sprints and priorities, and see what is next.
-- Team chat: Talk with your team next to the work.
+- Team chat: Talk with your team next to the work. Part of the paid plans, which are coming soon.
 - Web and Android: Sign in to keep your work with you on both.
 
 ### NOX Afterhours
 
-NOX Afterhours is a streetwear label and an after-hours bar under one name. It is the side of NOX that belongs to the night out: what you wear and where you end up.
+NOX Afterhours is a luxury streetwear label. It is made for the people who are out after dark: going clubbing, travelling across the city and enjoying its nightlife.
 
-Its website is still to come. Products, prices, opening hours and location have not been announced.
+Its website is still to come. Products and prices have not been announced.
 
-- Streetwear label: Clothing made for after hours. Wear the night.
-- After-hours bar: A room for late nights, with one house rule: be good to the room.
+- Luxury streetwear: Hoodies, tees, sweatshirts, pants and accessories with a luxury feel. Wear the night.
+- City nightlife: Clothing for club nights and the city after hours.
 
 ## Questions and answers
 
@@ -116,7 +240,7 @@ NOX Archive is a workspace app for projects, documents, tasks and team chat, on 
 
 ### What is NOX Afterhours?
 
-NOX Afterhours is a streetwear label and after-hours bar.
+NOX Afterhours is a luxury streetwear label for people who enjoy the city at night.
 
 ### Who founded The NOX Projects?
 
