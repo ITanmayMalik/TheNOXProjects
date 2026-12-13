@@ -78,12 +78,12 @@ const faqs = [
   ['What is NOX Studio?', ventures[0].summary.replace(/^An/, 'NOX Studio is an')],
   ['What is NOX Archive?', 'NOX Archive is a workspace app for projects, documents, tasks and team chat, on the web and Android.'],
   ['What is NOX Afterhours?', 'NOX Afterhours is a streetwear label and after-hours bar.'],
-  ['Who founded The NOX Projects?', 'The NOX Projects was founded by Tan Malik, a cybersecurity student and software developer.'],
+  ['Who founded The NOX Projects?', 'The NOX Projects was founded by Tanmay Malik, a cybersecurity student and software developer.'],
   ['What does the name NOX mean?', 'Nox is Latin for night.'],
 ];
 
 const aboutUs = [
-  'My name is Tan Malik. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.',
+  'My name is Tanmay Malik, though some people call me Tan. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.',
   'Those two things shape how I work. Studying security teaches me to ask how something can break before I trust that it works. Developing software lets me act on the answer and build it properly. I like both sides: taking a system apart to understand it, and putting one together that people can rely on.',
   'I do my best work at night. When the day winds down and the noise drops, I can think clearly, stay with a hard problem and follow it all the way through. Those are the hours when I am most focused and most productive.',
   'Night is also when I have the most fun. I enjoy nightlife: a good bar, good company and the energy a city has once the evening gets going. I do not see that as separate from the work. Being out, meeting people and paying attention to what makes a place feel right all feed into what I make.',
@@ -137,7 +137,7 @@ const orgId = `${SITE}/#organization`;
 const organization = {
   '@type': 'Organization', '@id': orgId, name: NAME, alternateName: 'NOX Projects', url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`, slogan: 'Many projects. One name.',
-  founder: { '@type': 'Person', name: 'Tan Malik', jobTitle: 'Software developer', url: `${SITE}/about/` },
+  founder: { '@type': 'Person', name: 'Tanmay Malik', alternateName: 'Tan Malik', jobTitle: 'Software developer', url: `${SITE}/about/` },
   description: faqs[0][1],
   subOrganization: ventures.map((v) => ({
     '@type': 'Organization', '@id': `${SITE}/ventures/${v.slug}/#organization`, name: v.name,
@@ -184,7 +184,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="stylesheet" href="/styles.css?v=8">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -330,7 +330,7 @@ const textHero = (h1, lead) => `<section class="hero compact">
 out('about/index.html', page({
   path: '/about/', type: 'AboutPage',
   title: 'About The NOX Projects',
-  description: 'About Tan Malik, founder of The NOX Projects, and what NOX Studio, NOX Archive and NOX Afterhours each do.',
+  description: 'About Tanmay Malik, founder of The NOX Projects, and what NOX Studio, NOX Archive and NOX Afterhours each do.',
   crumbs: [['Home', '/'], ['About', '/about/']],
   body: `${textHero('One name, many projects.', `${NAME} is the parent company of NOX Studio, NOX Archive and NOX Afterhours.`)}
 <section class="section patterned">

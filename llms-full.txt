@@ -52,7 +52,7 @@ NOX Afterhours is a streetwear label and an after-hours bar under one name. Its 
 
 ## About us
 
-My name is Tan Malik. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.
+My name is Tanmay Malik, though some people call me Tan. I am a cybersecurity student and a software developer, and I am the founder of The NOX Projects.
 
 Those two things shape how I work. Studying security teaches me to ask how something can break before I trust that it works. Developing software lets me act on the answer and build it properly. I like both sides: taking a system apart to understand it, and putting one together that people can rely on.
 
@@ -120,7 +120,7 @@ NOX Afterhours is a streetwear label and after-hours bar.
 
 ### Who founded The NOX Projects?
 
-The NOX Projects was founded by Tan Malik, a cybersecurity student and software developer.
+The NOX Projects was founded by Tanmay Malik, a cybersecurity student and software developer.
 
 ### What does the name NOX mean?
 
