@@ -167,7 +167,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')}</script>
 </head>
@@ -194,6 +194,7 @@ ${body}
     </div>
     <nav aria-label="Ventures">
       <h2>Ventures</h2>
+      <a href="/ventures/">All ventures</a>
       ${ventures.map((v) => `<a href="/ventures/${v.slug}/">${v.name}</a>`).join('\n      ')}
     </nav>
     <nav aria-label="Company">
@@ -243,7 +244,7 @@ out('index.html', page({
     <h1>Many projects. One name.</h1>
     <p>${NAME} is the parent company of NOX Studio, NOX Archive and NOX Afterhours.</p>
     <div class="actions">
-      <a class="btn" href="#ventures">See the ventures</a>
+      <a class="btn" href="/ventures/">See the ventures</a>
       <a class="btn ghost" href="/about/">About the company</a>
     </div>
   </div>
@@ -273,7 +274,7 @@ for (const v of ventures) {
   const others = ventures.filter((o) => o !== v);
   out(`ventures/${v.slug}/index.html`, page({
     path, title: v.title, description: v.description, keywords: v.keywords, image: `og-${v.slug}`, theme: v.slug,
-    crumbs: [['Home', '/'], [v.name, path]],
+    crumbs: [['Home', '/'], ['Ventures', '/ventures/'], [v.name, path]],
     graph: [faqSchema(`${SITE}${path}`, v.faqs), ...(v.slug === 'archive' ? [{ '@type': 'SoftwareApplication', '@id': `${ARCHIVE}/#app`, name: 'NOX Archive', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', url: ARCHIVE, keywords: v.keywords, publisher: { '@id': orgId } }] : [])],
     body: `<section class="band ${v.slug} lead">
   <div class="wrap split">
@@ -310,6 +311,43 @@ ${faqSection(`${v.name} questions`, faqItems(v.faqs))}
 </section>`,
   }));
 }
+
+// The overview: each venture's site inside a small browser window. Only addresses that
+// allow embedding can be framed (frame-src in .htaccess); the others show their page here.
+const previews = {
+  studio: { src: 'https://www.noxstdio.com/', address: 'noxstdio.com', note: 'Live view of noxstdio.com' },
+  archive: { src: '/ventures/archive/', address: 'thenoxprojects.com/ventures/archive', note: 'The app itself is at noxarchive.ca' },
+  afterhours: { src: '/ventures/afterhours/', address: 'thenoxprojects.com/ventures/afterhours', note: 'Its own website is coming soon' },
+};
+
+out('ventures/index.html', page({
+  path: '/ventures/', type: 'CollectionPage',
+  title: 'Ventures: NOX Studio, NOX Archive and NOX Afterhours',
+  description: 'Look inside every venture of The NOX Projects: NOX Studio (design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
+  crumbs: [['Home', '/'], ['Ventures', '/ventures/']],
+  body: `<section class="hero compact">
+  <div class="wrap">
+    <h1>Our ventures</h1>
+    <p>Look around each one here, then step inside.</p>
+  </div>
+</section>
+${ventures.map((v) => { const p = previews[v.slug]; return `<section class="band ${v.slug} showcase" aria-labelledby="w-${v.slug}">
+  <div class="wrap">
+    <p class="kind">${v.kind}</p>
+    <h2 id="w-${v.slug}">${v.name}</h2>
+    <p class="line">${v.line}</p>
+    <div class="browser">
+      <div class="bar"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><p>${p.address}</p></div>
+      <div class="view"><iframe src="${p.src}" title="Preview of ${v.name}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+    </div>
+    <p class="caption">${p.note}</p>
+    <div class="actions">
+      <a class="btn" href="/ventures/${v.slug}/">Explore ${v.name}</a>
+      ${v.url ? `<a class="btn ghost" href="${v.url}">${v.cta}</a>` : ''}
+    </div>
+  </div>
+</section>`; }).join('\n')}`,
+}));
 
 const textHero = (h1, lead) => `<section class="hero compact">
   <div class="wrap">
@@ -477,7 +515,7 @@ ${l.sections.map(([heading, items]) => `<section class="section">
   }));
 }
 
-const paths = ['/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/', '/privacy/', '/terms/', '/cookies/'];
+const paths = ['/', '/ventures/', ...ventures.map((v) => `/ventures/${v.slug}/`), ...landing.map((l) => `/${l.slug}/`), '/about/', '/contact/', '/privacy/', '/terms/', '/cookies/'];
 // pages only: every address here is one a search engine can index
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
