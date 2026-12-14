@@ -39,7 +39,7 @@ Header set Cache-Control "no-store"
 </FilesMatch>
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set Strict-Transport-Security "max-age=31536000"
-Header set Content-Security-Policy "default-src 'self'; frame-src 'self' https://www.noxstdio.com; style-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'self'"
+Header set Content-Security-Policy "default-src 'self'; frame-src 'self' https://www.noxstdio.com https://noxarchive.ca; style-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'self'"
 Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "^$|\.html$">
 Header append Link "</sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate"

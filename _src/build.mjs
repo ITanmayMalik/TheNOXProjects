@@ -316,7 +316,7 @@ ${faqSection(`${v.name} questions`, faqItems(v.faqs))}
 // allow embedding can be framed (frame-src in .htaccess); the others show their page here.
 const previews = {
   studio: { src: 'https://www.noxstdio.com/', address: 'noxstdio.com', note: 'Live view of noxstdio.com' },
-  archive: { src: '/ventures/archive/', address: 'thenoxprojects.com/ventures/archive', note: 'The app itself is at noxarchive.ca' },
+  archive: { src: 'https://noxarchive.ca/', address: 'noxarchive.ca', note: 'Live view of noxarchive.ca' },
   afterhours: { src: '/ventures/afterhours/', address: 'thenoxprojects.com/ventures/afterhours', note: 'Its own website is coming soon' },
 };
 
@@ -338,7 +338,7 @@ ${ventures.map((v) => { const p = previews[v.slug]; return `<section class="band
     <p class="line">${v.line}</p>
     <div class="browser">
       <div class="bar"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><p>${p.address}</p></div>
-      <div class="view"><iframe src="${p.src}" title="Preview of ${v.name}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+      <div class="view"><iframe src="${p.src}" title="Preview of ${v.name}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div>
     </div>
     <p class="caption">${p.note}</p>
     <div class="actions">
