@@ -51,12 +51,12 @@ Workspace app. A clear place for the work ahead.
 
 NOX Archive brings documents, tasks and team conversation into one calm workspace, so context never gets lost between tools.
 
-Website: https://nox-archive-two.vercel.app
+Website: https://noxarchive.ca
 
 ### What you can do
 
-- Documents: Write notes inside the project they belong to, import Word, Markdown, text, HTML and CSV files, and comment on selected text.
-- Tasks: Create work items with assignees, story points and due dates, group them into epics and sort them into your own item types.
+- Documents: Write notes inside the project they belong to, import Word, Markdown, text, HTML and CSV files, comment on selected text and restore earlier versions.
+- Tasks: Create work items with assignees, story points and start and due dates, group them into epics, sort them into your own item types, add your own fields and mark what blocks what.
 - Chat: Talk with your team next to the work: project chats, direct messages and group chats. Part of the paid plans, which are coming soon.
 - Sync: Sign in to keep your work with you across the web and Android.
 
@@ -65,7 +65,8 @@ Website: https://nox-archive-two.vercel.app
 - Summary: Work items, documents, team, story points and work by status on one screen.
 - Backlog: Order what is coming up, then drag it into a sprint.
 - Sprint: Name a sprint, set its dates, work through it and complete it.
-- Board: Move work between Not started, In progress, In review and Done.
+- Board: Move work between Not started, In progress, In review and Done, or set up your own statuses.
+- Timeline: See work items and epics as bars over your sprints, and change dates by dragging or with the keyboard.
 - Calendar: See dated work items and sprint dates month by month.
 - Reports: Completed and remaining story points, with a burndown chart for every sprint.
 - Docs: The notes and documentation that belong to the project.
@@ -293,11 +294,11 @@ Yes. Guest mode gives you one project stored on your device, and there is also a
 
 ### Is there an app?
 
-NOX Archive runs in the browser and has an Android app. On iPhone and iPad, use it in the web browser for now; an iOS app is coming soon. There is no desktop app at the moment.
+NOX Archive runs in the browser at noxarchive.ca and has an Android app. On a computer you can install it from Chrome, Edge or Safari so it opens in its own window. On iPhone and iPad, use it in the browser or add it to the Home Screen; an iOS app is coming soon.
 
 ### What is coming next?
 
-Planned features include a timeline view, task dependencies, custom fields and statuses, automation, page version history, message threads, voice and video calls, screen sharing, voice and video clips, AI features and an iOS app. No dates have been announced.
+Planned features include automation, message threads, voice and video calls, screen sharing, voice and video clips, AI features and an iOS app. No dates have been announced.
 
 ### What can I import?
 
