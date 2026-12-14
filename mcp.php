@@ -11,9 +11,9 @@ $data = json_decode(<<<'JSON'
   "studio": {
    "name": "NOX Studio",
    "kind": "Design studio",
-   "summary": "An Alberta design studio that builds brand identities and websites for small businesses and startups, as one connected system.",
+   "summary": "An Alberta design and software studio that builds brand kits, websites, mobile apps, web apps and custom software for small businesses and startups.",
    "page": "https://thenoxprojects.com/ventures/studio/",
-   "website": "https://noxstdio.com"
+   "website": "https://www.noxstdio.com"
   },
   "archive": {
    "name": "NOX Archive",
