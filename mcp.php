@@ -20,7 +20,7 @@ $data = json_decode(<<<'JSON'
    "kind": "Workspace app",
    "summary": "A workspace app for projects, documents, tasks and team chat, on the web and Android.",
    "page": "https://thenoxprojects.com/ventures/archive/",
-   "website": "https://nox-archive-two.vercel.app"
+   "website": "https://noxarchive.ca"
   },
   "afterhours": {
    "name": "NOX Afterhours",
