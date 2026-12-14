@@ -18,6 +18,9 @@ RewriteRule ^ https://thenoxprojects.com%{REQUEST_URI} [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^ https://thenoxprojects.com/%1 [R=301,L]
 RewriteRule (^|/)\.git - [F]
+# /venture is a short way in to the ventures pages
+RewriteRule ^venture/?$ https://thenoxprojects.com/ventures/ [R=301,L]
+RewriteRule ^venture/(.+)$ https://thenoxprojects.com/ventures/$1 [R=301,L]
 # removed service pages
 RewriteRule ^(branding-calgary|web-design-calgary|graphic-design-calgary)(/.*)?$ https://thenoxprojects.com/ventures/studio/ [R=301,L]
 RewriteRule ^streetwear(/.*)?$ https://thenoxprojects.com/ventures/afterhours/ [R=301,L]
@@ -36,7 +39,7 @@ Header set Cache-Control "no-store"
 </FilesMatch>
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set Strict-Transport-Security "max-age=31536000"
-Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'self'"
+Header set Content-Security-Policy "default-src 'self'; frame-src 'self' https://www.noxstdio.com; style-src 'self' 'unsafe-inline'; base-uri 'self'; frame-ancestors 'self'"
 Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "^$|\.html$">
 Header append Link "</sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate"
