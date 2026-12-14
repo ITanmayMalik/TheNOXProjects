@@ -3,15 +3,15 @@
 
 export const homeFaqs = [
   ['The company', [
-    ['What is The NOX Projects?', 'The NOX Projects is an Alberta parent company with three ventures. NOX Studio is a design studio that builds brands and websites, NOX Archive is a workspace app for projects and documents, and NOX Afterhours is a luxury streetwear label. Each has its own audience and identity, and all three sit under one name and one founder.'],
+    ['What is The NOX Projects?', 'The NOX Projects is an Alberta parent company with three ventures. NOX Studio is a design and software studio that builds brands, websites, mobile apps and custom software, NOX Archive is a workspace app for projects and documents, and NOX Afterhours is a luxury streetwear label. Each has its own audience and identity, and all three sit under one name and one founder.'],
     ['Who founded The NOX Projects?', 'Tanmay Malik, often called Tan, founded The NOX Projects. Tanmay is a cybersecurity student and software developer, and builds the ventures that sit under the company.'],
     ['Where is The NOX Projects based?', 'The NOX Projects is based in Alberta, Canada, and works with Edmonton and Calgary. NOX Studio also takes on clients further afield, and NOX Archive is used in a web browser or on Android wherever you are.'],
     ['What does the name NOX mean?', 'Nox is Latin for night. It runs through all three ventures: the late hours spent building, the studio frame, the archive you come back to and the clothes made for after dark.'],
     ['How do I contact The NOX Projects?', 'Email thenoxprojects@gmail.com. You can also reach the founder on LinkedIn or on Instagram at i_tanmaymalik. For design work, NOX Studio takes enquiries on its own website at noxstdio.com.'],
   ]],
   ['NOX Studio', [
-    ['What does NOX Studio do?', 'NOX Studio covers branding, website development, graphic design and managed hosting. A project can be one of these, such as a logo on its own, or all of them built as one system.'],
-    ['Who does NOX Studio work with?', 'Mainly small and mid-size businesses and high-growth startups that are done with templates and want a brand and website that match how they actually work.'],
+    ['What does NOX Studio do?', 'NOX Studio covers branding, website development, iOS and Android mobile apps, web apps and custom software, graphic design and managed hosting. A project can be one piece, such as a logo or a single app feature, or a complete system.'],
+    ['Who does NOX Studio work with?', 'Mainly small businesses and startups that are done with templates and want a brand, website or app that matches how they actually work.'],
   ]],
   ['NOX Archive', [
     ['What is NOX Archive?', 'NOX Archive is a workspace app where each project keeps its documents, tasks, sprints, board, calendar and reports together. It runs on the web and Android.'],
@@ -26,10 +26,12 @@ export const homeFaqs = [
 export const studio = {
   sections: [
     ['What NOX Studio does', [
-      ['Branding', 'A visual identity that says what the business stands for: primary and secondary logos, type system, colour palette, visual direction, brand guidelines and social media kits. Usually one to two weeks.'],
-      ['Websites', 'Custom interface and experience design, responsive development, a search engine foundation and performance work, so the site is fast and easy to use on any screen. Usually one to two weeks.'],
-      ['Graphic design', 'Ongoing monthly support: social posts and feed layouts, product graphics, brand assets, content direction, a posting plan and a monthly asset calendar.'],
-      ['Managed hosting', 'Fast hosting with security monitoring, weekly backups, speed audits and direct support, so you can run the business instead of the server.'],
+      ['Branding', 'A full brand kit, guidelines for an existing brand or just the pieces you need: primary and secondary logos, typography, colour palette, guidelines for print and web, art direction and a social media kit. Usually one to two weeks.'],
+      ['Websites', 'Fast websites your team can update: page structure and interface design, responsive development, content management, and search and performance optimisation. Usually one to two weeks.'],
+      ['Mobile apps', 'iOS and Android apps for the Apple App Store and Google Play, including ordering and pickup apps, booking and appointment requests, and companion apps for existing websites. Timeline based on scope.'],
+      ['Web apps and software', 'Custom web apps and business software, including customer portals, internal tools for tracking orders and approvals, and new or rebuilt features for existing apps. Timeline based on scope.'],
+      ['Graphic design', 'Print pieces, presentations, social posts and feed layouts, product graphics, brand assets, creative direction and a monthly content calendar built from your brand guidelines.'],
+      ['Managed hosting', 'Website hosting with security monitoring, weekly backups, speed checks and direct support, so you can run the business instead of the server.'],
     ]],
     ['How a project runs', [
       ['01 Discovery', 'We learn how your business works, who it is for and what you need the work to do.'],
@@ -38,33 +40,33 @@ export const studio = {
       ['04 Result', 'We optimise, deploy and hand over. You own what is built.'],
     ]],
     ['Who it is for', [
-      ['Small and mid-size businesses', 'A business whose look or website no longer matches the quality of the work.'],
-      ['Startups', 'A new company that needs a brand and a site that can keep up as it grows.'],
-      ['A single piece of the puzzle', 'If you only need a strong logo right now, the scope can be cut down to that.'],
+      ['Small and mid-size businesses', 'A business whose look, website or software no longer matches the quality of the work.'],
+      ['Startups', 'A new company that needs a brand, website or app that can keep up as it grows.'],
+      ['A single piece of the puzzle', 'If you only need a logo, brand guidelines or one rebuilt app feature right now, the scope can start there.'],
       ['Something unusual', 'Custom projects with their own technical or creative needs are welcome too.'],
     ]],
     ['How the studio works', [
       ['Structure', 'Every project follows the same clear steps, so you know what happens next.'],
       ['Honesty', 'You hear what you need to hear. If a request will not help the business, the studio says so.'],
-      ['Craft', 'Design is treated as a trade: show up, do it well and deliver what was promised.'],
-      ['Ownership', 'A small team, direct conversations and no hand-offs. What is built is yours.'],
+      ['Craft', 'Design and engineering are treated as a trade: show up, do it well and deliver what was promised.'],
+      ['Ownership', 'Direct conversations with the person building your project, no hand-offs, and full file handover after launch. What is built is yours.'],
     ]],
     ['What helps to bring', [
       ['What you do', 'A few plain sentences about the business and who buys from it.'],
-      ['What exists now', 'Your current logo, website, social accounts and anything you want to keep.'],
-      ['What you want to change', 'The problem you are trying to fix, such as a dated site or a look that feels inconsistent.'],
+      ['What exists now', 'Your current logo, website, software, social accounts and anything you want to keep.'],
+      ['What you want to change', 'The problem you are trying to fix, such as a dated site, an inconsistent look or a missing app workflow.'],
       ['Timing and budget', 'When you need it and what you can spend. Listed rates are negotiable and scopes are flexible.'],
     ]],
   ],
   faqs: [
-    ['What services does NOX Studio offer?', 'Branding, website development, graphic design and managed hosting. Custom projects that do not fit those four can be quoted separately.'],
-    ['How long does a project take?', 'Branding and website projects usually take one to two weeks each. Graphic design and hosting are ongoing monthly services. Your own timeline depends on the scope you agree.'],
-    ['How much does it cost?', 'NOX Studio publishes average rates on its services page at noxstdio.com/services. Those rates are negotiable, and the scope can be adjusted to fit your budget.'],
-    ['Do you only work with businesses in Calgary and Edmonton?', 'No. The studio is based in Alberta and serves Edmonton and Calgary, and it also works with clients elsewhere, since branding and web projects can run remotely.'],
-    ['Can I get just a logo, or just a website?', 'Yes. You can take one service on its own. Doing brand and website together keeps them consistent, but it is not required.'],
-    ['Do I own the work?', 'Yes. Clients own what is built for them.'],
-    ['Can NOX Studio look after my website after launch?', 'Yes. Managed hosting includes hosting, security monitoring, weekly backups, speed audits and direct support.'],
-    ['How quickly will I hear back?', 'NOX Studio aims to respond within 72 hours. Send your enquiry from the contact page on noxstdio.com.'],
+    ['What services does NOX Studio offer?', 'Branding, website development, iOS and Android mobile apps, web apps and custom software, graphic design and managed hosting. You can also quote individual pieces such as brand guidelines or rebuilding one feature from an existing app.'],
+    ['How long does a project take?', 'Branding and website projects usually take one to two weeks each. Mobile apps and custom software depend on scope. Graphic design and hosting are ongoing monthly services.'],
+    ['How much does it cost?', 'NOX Studio publishes average rates on its services page at www.noxstdio.com/services, with custom quotes for mobile apps and software. All prices are negotiable, and scopes can be adjusted to fit your budget.'],
+    ['Do you only work with businesses in Calgary and Edmonton?', 'No. The studio is based in Calgary and Edmonton, Alberta, and works with clients locally and worldwide.'],
+    ['Can I get just a logo, guidelines, or a single app feature?', 'Yes. You can order brand guidelines for an existing logo, start with just a website, or have a single software feature added or rebuilt around your process.'],
+    ['Do I own the work?', 'Yes. Clients own what is built for them, with files handed over after launch.'],
+    ['Can NOX Studio look after my website after launch?', 'Yes. Managed hosting includes website hosting, security monitoring, weekly backups, speed checks and direct support.'],
+    ['How quickly will I hear back?', 'NOX Studio replies within 72 hours. Use the quote form on www.noxstdio.com/contact or email info@noxstdio.com.'],
   ],
 };
 

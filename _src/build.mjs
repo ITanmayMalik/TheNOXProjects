@@ -7,9 +7,9 @@ import { legal } from './legal.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thenoxprojects.com';
-const DATE = '2026-12-13'; // bump when page content changes
+const DATE = '2026-12-14'; // bump when page content changes
 const NAME = 'The NOX Projects';
-const STUDIO = 'https://noxstdio.com';
+const STUDIO = 'https://www.noxstdio.com';
 const ARCHIVE = 'https://noxarchive.ca';
 const COMPANY_EMAIL = 'thenoxprojects@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/tanmaymalik/';
@@ -28,12 +28,12 @@ import { homeFaqs, studio, archive, afterhours, compare } from './content.mjs';
 const ventures = [
   {
     slug: 'studio', name: 'NOX Studio', kind: 'Design studio', line: 'Frame the idea. Build it to last.',
-    summary: 'An Alberta design studio that builds brand identities and websites for small businesses and startups, as one connected system.',
+    summary: 'An Alberta design and software studio that builds brand kits, websites, mobile apps, web apps and custom software for small businesses and startups.',
     url: STUDIO, cta: 'Visit NOX Studio',
-    title: 'NOX Studio: Calgary branding, logo and web design',
-    description: 'NOX Studio is a Calgary and Edmonton design studio for branding, logo design, websites, graphic design and hosting across Alberta.',
-    keywords: 'NOX Studio, Calgary branding, Edmonton branding, Alberta branding agency, logo design Calgary, web design Calgary, graphic design Calgary, brand identity, website hosting',
-    intro: 'For businesses that are done with templates, NOX Studio builds clear brands and fast websites as one system, so what you show the world matches how you work.',
+    title: 'NOX Studio: Calgary branding, web design and app development',
+    description: 'NOX Studio is a Calgary and Edmonton studio for branding, websites, iOS and Android mobile apps, web apps, custom software, graphic design and managed hosting.',
+    keywords: 'NOX Studio, Calgary branding, Edmonton branding, Alberta branding agency, logo design Calgary, web design Calgary, mobile app development Calgary, web app development Calgary, custom software Alberta, graphic design Calgary, brand identity, website hosting',
+    intro: 'For businesses that are done with templates, NOX Studio builds clear brands, fast websites, mobile apps and custom software as one connected system, based in Calgary and Edmonton and working locally and worldwide.',
     ...studio,
   },
   {
@@ -74,15 +74,17 @@ const aboutUs = [
 const profiles = {
   studio: {
     text: [
-      'NOX Studio is an Alberta design studio that builds brand identities and websites as one connected system. It works with small and mid-size businesses that are ready to look more professional, and with startups that need speed and clarity.',
-      'A project runs in four steps: discovery, strategy, design and result. You work directly with a small team, and you own what gets made.',
+      'NOX Studio is an Alberta design and software studio that builds brand kits, websites, mobile apps, web apps and custom software for small businesses and startups, locally and worldwide.',
+      'A project runs in four steps: discovery, strategy, design and result. You work directly with the founder and developer, and you own what gets made.',
     ],
     heading: 'Services',
     items: [
-      ['Branding', 'Primary and secondary logos, type system and colour palette, visual direction, brand guidelines and social media kits.'],
-      ['Websites', 'Custom interface design, responsive development, content management, search foundations and performance tuning.'],
-      ['Graphic design', 'Social content, print design, content strategy, a monthly content calendar and video editing.'],
-      ['Managed hosting', 'Hosting, security monitoring, weekly backups, speed audits and direct support.'],
+      ['Branding', 'Primary and secondary logos, typography, colour palette, brand guidelines for print and web, art direction and a social media kit.'],
+      ['Websites', 'Page structure and interface design, responsive development, content management, and search and performance optimisation.'],
+      ['Mobile apps', 'iOS and Android apps for the Apple App Store and Google Play, including ordering, booking and companion apps.'],
+      ['Web apps and software', 'Custom web apps, customer portals, internal tracking tools and new or rebuilt features for existing software.'],
+      ['Graphic design', 'Print pieces, presentations, social posts, feed layouts, product graphics, creative direction and a monthly content calendar.'],
+      ['Managed hosting', 'Website hosting, security monitoring, weekly backups, speed checks and direct support.'],
     ],
   },
   archive: {
@@ -404,7 +406,7 @@ out('contact/index.html', page({
   <div class="wrap">
     <ul class="grid">
       <li class="card projects"><h2>${NAME}</h2><p>Alberta based, serving Edmonton and Calgary.</p><p><a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a></p><p><a href="${LINKEDIN}" rel="noopener">LinkedIn</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></p></li>
-      <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, graphic design and hosting.</p><p><a href="${STUDIO}">Visit NOX Studio</a></p></li>
+      <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, mobile apps, web apps, graphic design and managed hosting.</p><p><a href="${STUDIO}">Visit NOX Studio</a> · <a href="mailto:info@noxstdio.com">info@noxstdio.com</a></p></li>
       <li class="card archive"><h2>NOX Archive</h2><p>The workspace app for projects, documents, tasks and chat.</p><p><a href="${ARCHIVE}">Open NOX Archive</a></p></li>
       <li class="card afterhours"><h2>NOX Afterhours</h2><p>The luxury streetwear label.</p><p>Website coming soon.</p></li>
     </ul>
@@ -449,7 +451,7 @@ const landing = [
     lead: 'NOX is Latin for night, and is said like "knocks". One name across design, software and clothing.',
     sections: [
       ['The NOX family', [
-        ['NOX Studio', 'Branding, logo design, websites and graphic design for Calgary, Edmonton and Alberta businesses.'],
+        ['NOX Studio', 'Branding, logo design, websites, mobile apps, custom software and graphic design for Calgary, Edmonton, Alberta and remote clients.'],
         ['NOX Archive', 'A workspace app for projects, documents and tasks.'],
         ['NOX Afterhours', 'Luxury streetwear for people who enjoy the city at night.'],
       ]],
@@ -526,7 +528,7 @@ ${paths.map((p) => `  <url>
 </urlset>
 `);
 
-const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', 'Amazonbot', 'Bingbot'];
+const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'DuckAssistBot', 'CCBot', 'Meta-ExternalAgent', 'Amazonbot', 'cohere-ai', 'MistralAI-User', 'Bingbot'];
 out('robots.txt', `# Everyone is welcome, including AI search and assistant crawlers.
 User-agent: *
 ${bots.map((b) => `User-agent: ${b}`).join('\n')}
