@@ -237,7 +237,7 @@ const faqBlock = faqSection('Questions and answers', homeFaqs.map(([group, list]
 out('index.html', page({
   path: '/',
   keywords: 'The NOX Projects, NOX, NOX brand, Calgary branding, Edmonton branding, web design, luxury streetwear, hoodies, workspace app, Alberta',
-  title: 'The NOX Projects: Calgary branding, web design and streetwear',
+  title: 'The NOX Projects | Branding, Software & Streetwear',
   description: 'Parent company of NOX Studio (Calgary branding, logo and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
   graph: [
     { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -334,7 +334,7 @@ const previews = {
 
 out('ventures/index.html', page({
   path: '/ventures/', type: 'CollectionPage',
-  title: 'Ventures: NOX Studio, NOX Archive and NOX Afterhours',
+  title: 'Ventures | The NOX Projects',
   description: 'Look inside every venture of The NOX Projects: NOX Studio (design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
   crumbs: [['Home', '/'], ['Ventures', '/ventures/']],
   body: `<section class="hero compact">
@@ -370,7 +370,7 @@ const textHero = (h1, lead) => `<section class="hero compact">
 
 out('about/index.html', page({
   path: '/about/', type: 'AboutPage',
-  title: 'About The NOX Projects',
+  title: 'About | The NOX Projects',
   description: 'About Tanmay Malik, founder of The NOX Projects, and what NOX Studio, NOX Archive and NOX Afterhours each do.',
   crumbs: [['Home', '/'], ['About', '/about/']],
   body: `${textHero('One name, many projects.', `${NAME} is the parent company of NOX Studio, NOX Archive and NOX Afterhours.`)}
@@ -408,7 +408,7 @@ ${ventures.map((v) => { const p = profiles[v.slug]; return `<section class="band
 
 out('contact/index.html', page({
   path: '/contact/', type: 'ContactPage',
-  title: 'Contact The NOX Projects and its ventures',
+  title: 'Contact | The NOX Projects',
   description: 'How to reach NOX Studio, NOX Archive and NOX Afterhours, the ventures of The NOX Projects.',
   crumbs: [['Home', '/'], ['Contact', '/contact/']],
   body: `${textHero('Get in touch', 'Choose the venture you are looking for.')}
@@ -445,7 +445,7 @@ ${d.html}
 
 out('404.html', page({
   path: '/404.html', noindex: true,
-  title: `Page not found | ${NAME}`,
+  title: `Page Not Found | ${NAME}`,
   description: 'This page does not exist.',
   body: `${textHero('Page not found', 'The page you asked for does not exist.')}
 <section class="section"><div class="wrap narrow"><p><a class="btn dark" href="/">Back to home</a></p></div></section>`,
@@ -455,7 +455,7 @@ out('404.html', page({
 const landing = [
   {
     slug: 'nox', venture: 'projects', nav: 'The NOX brand', service: 'NOX',
-    title: 'NOX Brand: Studio, Archive and Afterhours | The NOX Projects',
+    title: 'The NOX Brand | The NOX Projects',
     description: 'NOX is a brand from Alberta covering NOX Studio (Calgary branding and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
     h1: 'NOX, the brand behind The NOX Projects',
     lead: 'NOX is Latin for night, and is said like "knocks". One name across design, software and clothing.',
