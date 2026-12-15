@@ -14,7 +14,8 @@ const ARCHIVE = 'https://noxarchive.ca';
 const COMPANY_EMAIL = 'thenoxprojects@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/tanmaymalik/';
 const INSTAGRAM = 'https://www.instagram.com/i_tanmaymalik/';
-const AREAS = ['Calgary', 'Edmonton', 'Alberta'];
+const GITHUB = 'https://github.com/ITanmayMalik';
+const AREAS = ['Calgary', 'Edmonton', 'Alberta', 'Canada'];
 
 const out = (file, text) => {
   const path = join(ROOT, file);
@@ -32,7 +33,7 @@ const ventures = [
     url: STUDIO, cta: 'Visit NOX Studio',
     title: 'NOX Studio | The NOX Projects',
     description: 'Alberta design and software studio for branding, websites, iOS and Android apps, custom software, graphic design, and managed hosting.',
-    keywords: 'NOX Studio, Calgary branding, Edmonton branding, Alberta branding agency, logo design Calgary, web design Calgary, mobile app development Calgary, web app development Calgary, custom software Alberta, graphic design Calgary, brand identity, website hosting',
+    keywords: 'NOX Studio, NOX Studio design, NOX Studio Calgary, NOX Studio Edmonton, Alberta branding agency, Calgary branding, Edmonton branding, logo design Calgary, web design Calgary, web design Edmonton, mobile app development Calgary, iOS and Android apps Alberta, web app development, custom software Alberta, graphic design Calgary, managed hosting, The NOX Projects, NOX Projects, Tanmay Malik, Tan Malik, NOX Archive, NOX Afterhours, Canada',
     intro: 'For businesses that are done with templates, NOX Studio builds clear brands, fast websites, mobile apps and custom software as one connected system, based in Calgary and Edmonton and working locally and worldwide.',
     ...studio,
   },
@@ -42,7 +43,7 @@ const ventures = [
     url: ARCHIVE, cta: 'Open NOX Archive',
     title: 'NOX Archive | The NOX Projects',
     description: 'Workspace app for projects, documents, tasks, sprints, and team chat across web and Android.',
-    keywords: 'NOX Archive, Jira alternative, Slack alternative, Trello alternative, Asana alternative, Notion alternative, Confluence alternative, project management app, task manager, sprint planning, burndown chart, team workspace, documents app',
+    keywords: 'NOX Archive, NOX Workspace, NOX chat messaging, NOX app, Jira alternative, Slack alternative, Trello alternative, Asana alternative, Notion alternative, Confluence alternative, project management app, task manager, sprint planning, team workspace, team chat app, documents app, The NOX Projects, NOX Projects, Tanmay Malik, Tan Malik, NOX Studio, NOX Afterhours, Calgary, Edmonton, Alberta, Canada',
     intro: 'NOX Archive brings documents, tasks and team conversation into one calm workspace, so context never gets lost between tools.',
     ...archive,
   },
@@ -52,7 +53,7 @@ const ventures = [
     url: null, cta: 'Website coming soon',
     title: 'NOX Afterhours | The NOX Projects',
     description: 'Luxury streetwear label built for city nightlife: hoodies, tees, pants, and staples made for after hours.',
-    keywords: 'NOX Afterhours, luxury streetwear, Calgary streetwear, Edmonton streetwear, hoodies, sweatshirts, t-shirts, pants, joggers, nightlife fashion, clubwear, Alberta clothing brand',
+    keywords: 'NOX Afterhours, NOX. Afterhours, luxury streetwear Calgary, Calgary streetwear, Edmonton streetwear, Alberta streetwear, Canadian clothing brand, hoodies, sweatshirts, t-shirts, pants, nightlife fashion, clubwear, limited drops, The NOX Projects, NOX Projects, Tanmay Malik, Tan Malik, NOX Studio, NOX Archive, Canada',
     intro: 'NOX Afterhours is a luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. Its own website is coming soon.',
     ...afterhours,
   },
@@ -118,8 +119,9 @@ const orgId = `${SITE}/#organization`;
 const organization = {
   '@type': 'Organization', '@id': orgId, name: NAME, alternateName: ['NOX Projects', 'NOX'], url: `${SITE}/`,
   logo: `${SITE}/icon-512.png`, slogan: 'Many projects. One name.',
-  founder: { '@type': 'Person', name: 'Tanmay Malik', alternateName: 'Tan Malik', jobTitle: 'Software developer', url: `${SITE}/about/`, sameAs: [LINKEDIN, INSTAGRAM] },
+  founder: { '@type': 'Person', name: 'Tanmay Malik', alternateName: ['Tan Malik', 'Tan'], jobTitle: 'Software developer', url: `${SITE}/about/`, sameAs: [LINKEDIN, INSTAGRAM, GITHUB] },
   email: COMPANY_EMAIL, areaServed: AREAS,
+  knowsAbout: ['Brand identity', 'Web design', 'Mobile app development', 'Custom software development', 'Team workspace software', 'Project management software', 'Luxury streetwear'],
   address: { '@type': 'PostalAddress', addressRegion: 'AB', addressCountry: 'CA' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: COMPANY_EMAIL, availableLanguage: 'en' },
   description: faqs[0][1],
@@ -131,7 +133,7 @@ const organization = {
 
 const nav = [['/ventures/studio/', 'Studio'], ['/ventures/archive/', 'Archive'], ['/ventures/afterhours/', 'Afterhours'], ['/about/', 'About'], ['/contact/', 'Contact']];
 
-function page({ path, title, description, keywords, image = 'og-projects', theme = 'projects', body, crumbs, graph = [], type = 'WebPage', noindex }) {
+function page({ path, title, description, keywords = 'The NOX Projects, NOX Projects, Tanmay Malik, Tan Malik, NOX Studio, NOX Archive, NOX Afterhours, Calgary, Edmonton, Alberta, Canada', image = 'og-projects', theme = 'projects', body, crumbs, graph = [], type = 'WebPage', noindex }) {
   const url = SITE + path;
   const schema = [
     organization,
@@ -147,6 +149,7 @@ function page({ path, title, description, keywords, image = 'og-projects', theme
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="author" content="Tanmay Malik, The NOX Projects">
 ${keywords ? `<meta name="keywords" content="${esc(keywords)}">
 ` : ''}${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">`}
@@ -236,7 +239,7 @@ const faqBlock = faqSection('Questions and answers', homeFaqs.map(([group, list]
 
 out('index.html', page({
   path: '/',
-  keywords: 'The NOX Projects, NOX, NOX brand, Calgary branding, Edmonton branding, web design, luxury streetwear, hoodies, workspace app, Alberta',
+  keywords: 'The NOX Projects, NOX Projects, NOX, Tanmay Malik, Tan Malik, NOX Studio, NOX Archive, NOX Afterhours, Calgary branding, Edmonton branding, Alberta web design, Calgary software developer, Edmonton software developer, Alberta startup studio, NOX Workspace, Jira alternative, Slack alternative, Calgary streetwear, Edmonton streetwear, Alberta streetwear, Canada',
   title: 'The NOX Projects | Branding, Software & Streetwear',
   description: 'Parent company of NOX Studio (Calgary branding, logo and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
   graph: [
@@ -334,6 +337,7 @@ const previews = {
 
 out('ventures/index.html', page({
   path: '/ventures/', type: 'CollectionPage',
+  keywords: 'The NOX Projects ventures, NOX Projects, NOX Studio, NOX Archive, NOX Afterhours, Tanmay Malik, Tan Malik, NOX Workspace, Calgary branding, Edmonton web design, Calgary streetwear, Alberta, Canada',
   title: 'Ventures | The NOX Projects',
   description: 'Look inside every venture of The NOX Projects: NOX Studio (design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
   crumbs: [['Home', '/'], ['Ventures', '/ventures/']],
@@ -370,6 +374,7 @@ const textHero = (h1, lead) => `<section class="hero compact">
 
 out('about/index.html', page({
   path: '/about/', type: 'AboutPage',
+  keywords: 'Tanmay Malik, Tan Malik, The NOX Projects founder, NOX Projects, NOX Studio, NOX Archive, NOX Afterhours, Alberta software developer, Calgary cybersecurity developer, Edmonton branding, Alberta, Canada',
   title: 'About | The NOX Projects',
   description: 'About Tanmay Malik, founder of The NOX Projects, and what NOX Studio, NOX Archive and NOX Afterhours each do.',
   crumbs: [['Home', '/'], ['About', '/about/']],
@@ -408,6 +413,7 @@ ${ventures.map((v) => { const p = profiles[v.slug]; return `<section class="band
 
 out('contact/index.html', page({
   path: '/contact/', type: 'ContactPage',
+  keywords: 'Contact The NOX Projects, NOX Projects contact, Tanmay Malik, Tan Malik, NOX Studio quote, NOX Archive support, NOX Afterhours contact, Calgary, Edmonton, Alberta, Canada',
   title: 'Contact | The NOX Projects',
   description: 'How to reach NOX Studio, NOX Archive and NOX Afterhours, the ventures of The NOX Projects.',
   crumbs: [['Home', '/'], ['Contact', '/contact/']],
@@ -455,6 +461,7 @@ out('404.html', page({
 const landing = [
   {
     slug: 'nox', venture: 'projects', nav: 'The NOX brand', service: 'NOX',
+    keywords: 'The NOX brand, NOX, NOX Projects, The NOX Projects, NOX Studio, NOX Archive, NOX Afterhours, Tanmay Malik, Tan Malik, Calgary, Edmonton, Alberta, Canada',
     title: 'The NOX Brand | The NOX Projects',
     description: 'NOX is a brand from Alberta covering NOX Studio (Calgary branding and web design), NOX Archive (workspace app) and NOX Afterhours (luxury streetwear).',
     h1: 'NOX, the brand behind The NOX Projects',
@@ -481,7 +488,7 @@ for (const l of landing) {
   const house = v.slug === 'projects';
   const studio = l.venture === 'studio';
   out(`${l.slug}/index.html`, page({
-    path, title: l.title, description: l.description, image: `og-${v.slug}`, theme: v.slug,
+    path, title: l.title, description: l.description, keywords: l.keywords, image: `og-${v.slug}`, theme: v.slug,
     crumbs: [['Home', '/'], ...(house ? [] : [[v.name, `/ventures/${v.slug}/`]]), [l.nav, path]],
     graph: [
       ...(house ? [] : l.venture === 'archive'
