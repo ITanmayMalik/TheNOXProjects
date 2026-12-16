@@ -235,3 +235,5 @@ footer .mail{display:inline-flex;align-items:center;min-height:32px;margin-top:4
   .profile .services li{padding:24px}
   .profile .services[data-count="5"] li,.profile .services[data-count="5"] li:nth-last-child(-n+2){grid-column:auto}
 }
+/* Laptops and monitors: lay every page out as at 1280px wide, then scale it to the screen. */
+@media (min-width:1024px){:root{zoom:tan(atan2(100vw,1280px))}}
