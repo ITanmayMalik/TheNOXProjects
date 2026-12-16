@@ -1,7 +1,7 @@
 // Privacy, terms and cookie pages. Reusable on other NOX sites: change the details passed in,
 // then check every statement about data, cookies and providers against what that site really does.
 // These are drafts, not legal advice.
-export function legal({ name, domain, email, contactPerson, location, ventures, updated }) {
+export function legal({ name, domain, email, contactPerson, location, ventures, updated, analyticsEnabled = false }) {
   const mail = `<a href="mailto:${email}">${email}</a>`;
   const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
   const doc = (sections) => sections.map(([h, ...body]) =>
@@ -21,7 +21,7 @@ export function legal({ name, domain, email, contactPerson, location, ventures, 
             '<strong>Email.</strong> If you write to us, we receive your email address, your name if you give it, and what you send.',
             '<strong>AI assistant requests.</strong> Assistants can ask this site for public facts about us. Those requests appear in the server logs like any other. We do not keep the questions separately.',
           ]),
-          'This website has no accounts, forms, payments, newsletters, analytics or advertising trackers. Please do not email us passwords, payment card numbers or government identification.'],
+          analyticsEnabled ? 'Optional Google Analytics and/or Microsoft Clarity measurement is enabled. These providers may process browsing, device and interaction data outside Canada and use cookies. Contact us about your data preferences.' : 'This website has no accounts, forms, payments, newsletters, analytics or advertising trackers. Please do not email us passwords, payment card numbers or government identification.'],
         ['How we collect it', 'Server logs are created automatically when your browser or an assistant requests a page. Everything else comes only from you, when you choose to contact us.'],
         ['Why we use it', list(['To deliver the website and keep it working.', 'To protect it against abuse and investigate problems.', 'To reply to you and follow up on your request.', 'To meet legal obligations.']), 'We do not sell your personal information, and we do not use it for advertising.'],
         ['Consent', 'By using the site or emailing us, you consent to the handling described here, as far as Alberta’s Personal Information Protection Act and Canada’s Personal Information Protection and Electronic Documents Act allow. You can withdraw consent by writing to us, subject to legal limits.'],
@@ -53,10 +53,10 @@ export function legal({ name, domain, email, contactPerson, location, ventures, 
     },
     {
       slug: 'cookies', title: 'Cookie Policy', lead: `Cookies and similar storage on ${domain}.`,
-      description: `${domain} sets no cookies and uses no analytics or advertising trackers. What that means for you.`,
+      description: analyticsEnabled ? `Cookies and optional measurement on ${domain}.` : `${domain} sets no cookies and uses no analytics or advertising trackers. What that means for you.`,
       html: doc([
         ['What cookies are', 'Cookies and similar tools, such as local storage and tracking pixels, let a website store or read information on your device.'],
-        ['What this site uses', `${domain} sets no cookies, stores nothing in your browser, and runs no analytics, advertising or social media trackers. It loads no scripts or fonts from other companies, so there is no cookie banner to accept.`, 'Your browser may still cache pages and images to load them faster, and our hosting provider keeps server logs as described in the <a href="/privacy/">Privacy Policy</a>.'],
+        ['What this site uses', analyticsEnabled ? 'Google Analytics and/or Microsoft Clarity measurement is enabled and may use cookies and interaction data. Manage cookies through your browser or contact us about data preferences.' : `${domain} sets no cookies, stores nothing in your browser, and runs no analytics, advertising or social media trackers. It loads no scripts or fonts from other companies, so there is no cookie banner to accept.`, 'Your browser may still cache pages and images to load them faster, and our hosting provider keeps server logs as described in the <a href="/privacy/">Privacy Policy</a>.'],
         ['Other websites', 'Links to NOX Archive, NOX Studio, LinkedIn, Instagram and other sites take you to services with their own cookies and storage. Check their notices.'],
         ['Your choices', 'You can block or delete cookies and clear cached files in your browser settings. Doing so does not stop this site from working.'],
         ['Changes and contact', `If we add cookies or tracking, we will update this page first and ask for consent where the law requires it. Questions: ${mail}.`],

@@ -3,23 +3,23 @@
 
 export const homeFaqs = [
   ['The company', [
-    ['What is The NOX Projects?', 'The NOX Projects is an Alberta parent company with three ventures. NOX Studio is a design and software studio that builds brands, websites, mobile apps and custom software, NOX Archive is a workspace app for projects and documents, and NOX Afterhours is a luxury streetwear label. Each has its own audience and identity, and all three sit under one name and one founder.'],
-    ['Who founded The NOX Projects?', 'Tanmay Malik, often called Tan, founded The NOX Projects. Tanmay is a cybersecurity student and software developer, and builds the ventures that sit under the company.'],
-    ['Where is The NOX Projects based?', 'The NOX Projects is based in Alberta, Canada, and works with Edmonton and Calgary. NOX Studio also takes on clients further afield, and NOX Archive is used in a web browser or on Android wherever you are.'],
-    ['What does the name NOX mean?', 'Nox is Latin for night. It runs through all three ventures: the late hours spent building, the studio frame, the archive you come back to and the clothes made for after dark.'],
-    ['How do I contact The NOX Projects?', 'Email thenoxprojects@gmail.com. You can also reach the founder on LinkedIn or on Instagram at i_tanmaymalik. For design work, NOX Studio takes enquiries on its own website at noxstdio.com.'],
+    ['What is The NOX Projects?', 'The NOX Projects is an Alberta parent company and venture house founded by Tanmay Malik. Its ventures are NOX Studio for design and software, NOX Archive for project collaboration, and NOX Afterhours for pre-launch luxury streetwear, each with its own audience and identity.'],
+    ['Who founded the company?', 'Tanmay Malik, also known as Tan Malik or Tan, founded the company. He is a cybersecurity student and software developer who builds its ventures.'],
+    ['Where is the company based?', 'The company is based in Alberta, Canada, serving Edmonton and Calgary. The design studio also works with clients remotely, and the workspace app runs on web and Android.'],
+    ['What does NOX mean?', 'NOX is Latin for night. The name reflects late-night building, a luxury streetwear feel and the energy of city nightlife.'],
+    ['How do I get in touch?', 'Email thenoxprojects@gmail.com for the parent company. For design and development enquiries, use info@noxstdio.com or the studio contact page; the founder is also on LinkedIn and Instagram.'],
   ]],
   ['NOX Studio', [
-    ['What does NOX Studio do?', 'NOX Studio covers branding, website development, iOS and Android mobile apps, web apps and custom software, graphic design and managed hosting. A project can be one piece, such as a logo or a single app feature, or a complete system.'],
-    ['Who does NOX Studio work with?', 'Mainly small businesses and startups that are done with templates and want a brand, website or app that matches how they actually work.'],
+    ['What services does the design studio offer?', 'The studio offers branding, website development, iOS and Android mobile apps, web apps and custom software, graphic design and managed hosting. Projects can cover a full system or just a logo, brand guidelines or a single app feature.'],
+    ['Who is the design studio for?', 'The studio works with small businesses and startups that need a brand, website or app suited to how they work. Projects can be scoped around the specific pieces the business needs.'],
   ]],
   ['NOX Archive', [
-    ['What is NOX Archive?', 'NOX Archive is a workspace app where each project keeps its documents, tasks, sprints, board, calendar and reports together. It runs on the web and Android.'],
-    ['Is NOX Archive free?', 'There is a free plan with three projects, documents, tasks, sprints and web and Android sync. Paid plans add project chat, direct messages, invitations, group chats and an encrypted vault, and they are not on sale yet.'],
+    ['What is NOX Archive?', 'It is a project workspace on web and Android for shared docs and notes, tasks, Kanban, backlogs, sprints, story points, calendar and progress reports. Group and direct messaging, an encrypted vault for API keys, and Google Drive import and export are also part of its feature set.'],
+    ['Is the workspace app free?', 'Yes. The free plan includes three projects, documents, tasks, sprints and web and Android sync. Chat, direct messages, invitations, group chats and the encrypted vault belong to paid plans, which are coming soon.'],
   ]],
   ['NOX Afterhours', [
-    ['What is NOX Afterhours?', 'NOX Afterhours is a luxury streetwear label for people who go clubbing, move through the city at night and enjoy its nightlife. It is a clothing label.'],
-    ['Can I buy from NOX Afterhours yet?', 'Not yet. The NOX Afterhours website is coming soon, and products, sizes and prices will be published there.'],
+    ['What is NOX Afterhours?', 'It is a pre-launch luxury streetwear label inspired by city nightlife and the hours after dark. The clothing brand is separate from Edmonton nightclubs.'],
+    ['Has the clothing label launched?', 'No. The label is still in development, products are not available to order, and no launch date has been announced. Future product, size and availability details will be announced through the brand.'],
   ]],
 ];
 
@@ -73,6 +73,7 @@ export const studio = {
 export const archive = {
   sections: [
     ['What you can do', [
+      ['Project workspace', 'Your project, organized. Shared docs and notes, tasks, Kanban, backlogs, sprints, story points, progress reports, group and direct messaging, encrypted vault for API keys, Google Drive import and export, web and Android.'],
       ['Documents', 'Write notes inside the project they belong to, import Word, Markdown, text, HTML and CSV files, comment on selected text and restore earlier versions.'],
       ['Tasks', 'Create work items with assignees, story points and start and due dates, group them into epics, sort them into your own item types, add your own fields and mark what blocks what.'],
       ['Chat', 'Talk with your team next to the work: project chats, direct messages and group chats. Part of the paid plans, which are coming soon.'],
