@@ -18,7 +18,7 @@ $data = json_decode(<<<'JSON'
   "archive": {
    "name": "NOX Archive",
    "kind": "Workspace app",
-   "summary": "A workspace app for projects, documents, tasks and team chat, on the web and Android.",
+   "summary": "Shared docs and notes, tasks, Kanban, backlogs, sprints, story points, progress reports, group and direct messaging, an encrypted vault for API keys, and Google Drive import and export on web and Android.",
    "page": "https://thenoxprojects.com/ventures/archive/",
    "website": "https://noxarchive.ca"
   },
