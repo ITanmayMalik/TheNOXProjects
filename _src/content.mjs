@@ -5,7 +5,7 @@ export const homeFaqs = [
   ['The company', [
     ['What is The NOX Projects?', 'The NOX Projects is an Alberta parent company and venture house founded by Tanmay Malik. Its ventures are NOX Studio for design and software, NOX Archive for project collaboration, and NOX Afterhours for pre-launch luxury streetwear, each with its own audience and identity.'],
     ['Who founded the company?', 'Tanmay Malik, also known as Tan Malik or Tan, founded the company. He is a cybersecurity student and software developer who builds its ventures.'],
-    ['Where is the company based?', 'The company is based in Alberta, Canada. The design studio also works with clients remotely, and the workspace app runs on web and Android.'],
+    ['Where is the company based?', 'The company is based in Alberta, Canada, serving Edmonton and Calgary. The design studio also works with clients remotely, and the workspace app runs on web and Android.'],
     ['What does NOX mean?', 'NOX is Latin for night. The name reflects late-night building, a luxury streetwear feel and the energy of city nightlife.'],
     ['How do I get in touch?', 'Email thenoxprojects@gmail.com for the parent company. For design and development enquiries, use info@noxstdio.com or the studio contact page; the founder is also on LinkedIn and Instagram.'],
   ]],
@@ -18,7 +18,7 @@ export const homeFaqs = [
     ['Is the workspace app free?', 'Yes. The free plan includes three projects, documents, tasks, sprints and web and Android sync. Chat, direct messages, invitations, group chats and the encrypted vault belong to paid plans, which are coming soon.'],
   ]],
   ['NOX Afterhours', [
-    ['What is NOX Afterhours?', 'It is a pre-launch luxury streetwear label inspired by city nightlife and the hours after dark. It is a clothing brand, not a nightclub.'],
+    ['What is NOX Afterhours?', 'It is a pre-launch luxury streetwear label inspired by city nightlife and the hours after dark. The clothing brand is separate from Edmonton nightclubs.'],
     ['Has the clothing label launched?', 'No. The label is still in development, products are not available to order, and no launch date has been announced. Future product, size and availability details will be announced through the brand.'],
   ]],
 ];
