@@ -199,6 +199,7 @@ ${body}
       <img src="/assets/projects-signature.svg" width="214" height="40" alt="${NAME}" loading="lazy">
       <p>Many projects. One name.</p>
       <a class="mail" href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a>
+      <p>Alberta based, serving Edmonton and Calgary.</p>
     </div>
     <nav aria-label="Ventures">
       <h2>Ventures</h2>
@@ -254,9 +255,9 @@ const faqBlock = faqSection('Questions and answers', faqItems(homeDisplayFaqs, h
 
 out('index.html', page({
   path: '/',
-  keywords: 'The NOX Projects, NOX Studio, NOX Archive, NOX Afterhours',
-  title: 'The NOX Projects | Many projects. One name.',
-  description: 'Many projects. One name. The NOX Projects is the parent company of NOX Studio, NOX Archive and NOX Afterhours.',
+  keywords: 'The NOX Projects, Edmonton, Alberta',
+  title: 'The NOX Projects | Edmonton Brand & Venture House',
+  description: 'An Edmonton and Alberta brand and venture house founded by Tanmay Malik. Design, project software and pre-launch luxury streetwear, built after dark.',
   graph: [
     { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: homeDisplayFaqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ...ventures.map((v, i) => ({
@@ -441,7 +442,7 @@ out('contact/index.html', page({
 <section class="section">
   <div class="wrap">
     <ul class="grid">
-      <li class="card projects"><h2>${NAME}</h2><p>Many projects. One name.</p><p><a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a></p><p><a href="${LINKEDIN}" rel="noopener">LinkedIn</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></p></li>
+      <li class="card projects"><h2>${NAME}</h2><p>Alberta based, serving Edmonton and Calgary.</p><p><a href="mailto:${COMPANY_EMAIL}">${COMPANY_EMAIL}</a></p><p><a href="${LINKEDIN}" rel="noopener">LinkedIn</a> · <a href="${INSTAGRAM}" rel="noopener">Instagram</a></p></li>
       <li class="card studio"><h2>NOX Studio</h2><p>Branding, websites, mobile apps, web apps, graphic design and managed hosting.</p><p><a href="${STUDIO}">Visit NOX Studio</a> · <a href="mailto:info@noxstdio.com">info@noxstdio.com</a></p></li>
       <li class="card archive"><h2>NOX Archive</h2><p>The workspace app for projects, documents, tasks and chat.</p><p><a href="${ARCHIVE}">Open NOX Archive</a></p></li>
       <li class="card afterhours"><h2>NOX Afterhours</h2><p>The luxury streetwear label.</p><p>Website coming soon.</p></li>
