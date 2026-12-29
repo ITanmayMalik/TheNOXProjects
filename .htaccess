@@ -52,11 +52,11 @@ Header append Link "</sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate"
 <Files "nox-party.html">
 Header set Cache-Control "no-cache"
 Header always set X-Content-Type-Options "nosniff"
-Header always set Referrer-Policy "no-referrer"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "DENY"
 Header unset Content-Security-Policy
 Header always unset Content-Security-Policy
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://firestore.googleapis.com https://us-central1-newyearsgames.cloudfunctions.net; img-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; frame-ancestors 'none'"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; connect-src 'self' https://firestore.googleapis.com https://us-central1-newyearsgames.cloudfunctions.net; img-src 'self' https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; frame-ancestors 'none'"
 </Files>
 # END NOX PARTY GAMES CSP
 </IfModule>
