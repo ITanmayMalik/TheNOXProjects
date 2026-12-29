@@ -29,6 +29,10 @@ RewriteRule ^(jira-alternative|slack-alternative|alternatives)(/.*)?$ https://th
 # Markdown for AI agents that ask for it
 RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^$ index.md [L]
+# BEGIN NOX PARTY GAMES (temporary)
+RewriteRule ^game-admin/?$ https://thenoxprojects.com/gameadmin [R=301,L]
+RewriteRule ^(game|gameadmin|game1|game2|game3)/?$ nox-party.html [L]
+# END NOX PARTY GAMES
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -44,6 +48,17 @@ Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <FilesMatch "^$|\.html$">
 Header append Link "</sitemap.xml>; rel=sitemap, </llms.txt>; rel=alternate"
 </FilesMatch>
+# BEGIN NOX PARTY GAMES CSP (temporary)
+<Files "nox-party.html">
+Header set Cache-Control "no-cache"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "no-referrer"
+Header always set X-Frame-Options "DENY"
+Header unset Content-Security-Policy
+Header always unset Content-Security-Policy
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://firestore.googleapis.com https://us-central1-newyearsgames.cloudfunctions.net; img-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; frame-ancestors 'none'"
+</Files>
+# END NOX PARTY GAMES CSP
 </IfModule>
 
 <IfModule mod_expires.c>
