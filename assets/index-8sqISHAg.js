@@ -138,6 +138,7 @@ This typically indicates that your device does not have a healthy Internet conne
      <section class="t-prizes-sec"><h2>All 15 Winning Prizes</h2>${he(e,`host`)}</section>
    </div>`},player:function(){let r=a(),o=r.state?.tambola||{epoch:``,phase:`ready`,drawn:[],prizes:[],winnersCount:0,totalPrizes:15},s=r.mine?.tambola;r.connected&&r.mine?.registered&&(!s?.grid||s.epoch!==o.epoch)&&d!==(o.epoch||`init`)&&(d=o.epoch||`init`,n(`/tambola/ticket`,{}).then(t=>{e.setMine(t),i()}).catch(()=>{d=``}));let c=o.drawn||[],l=c.slice(-5).reverse(),u=se(o.lastNumber),f=ce(o.epoch),p=s?.grid&&s.epoch===o.epoch?s.grid:null,m=s?.epoch===o.epoch&&s.wins||[],h=!!(s?.epoch===o.epoch&&(s.claimed||m.length>0)),g=s?.epoch===o.epoch&&s.pendingPrizeIds||[],v=p?p.filter(e=>e>0&&f.has(e)).length:0,y=o.lastWinner?`${o.lastWinner.prizeId}:${o.lastWinner.wonAt}`:``,ee=o.lastWinner&&y!==_;_===void 0&&(_=y);let b=c.length?`Ball #${c.length} called`:`Waiting for host to draw…`,ne=r.mine?.name||``;return`<div data-tambola-player-root data-epoch="${t(o.epoch||``)}" data-has-grid="${p?`1`:`0`}" data-claimed="${h?`1`:`0`}" data-phase="${t(o.phase||``)}" data-room-win="${ee?t(y):``}">
      <div data-pause-slot>${fe(o,g)}</div>
+     <div class="t-stage-fold">
      ${h?`<section class="t-my-trophies anim-pop is-claimed" aria-label="Ticket claimed">
        <span class="tw-trophy" aria-hidden="true">${te}</span>
        <div>
@@ -170,6 +171,8 @@ This typically indicates that your device does not have a healthy Internet conne
        ${h?``:`<div class="t-ticket-claims" data-ticket-claims>${de(o,p,f,g,m)}</div>`}
      </section>
      ${o.phase===`complete`?`<div class="kahoot-result win"><strong>All 15 prizes won!</strong><span>Thanks for playing Tambola</span></div>`:``}
+     <div class="t-scroll-cue" aria-hidden="true">Scroll for 15 Ways to Win &amp; Called Numbers ↓</div>
+     </div>
      <section class="t-prizes-sec"><h2>15 Ways to Win</h2>${he(o,`player`,g,m)}</section>
      <details class="t-board-drawer"><summary data-drawer-sum>View all called numbers (${c.length} / 90)</summary>${S(c,o.lastNumber,u)}</details>
      <div class="t-player-foot"><a class="back" href="/game">← All games</a>${ne?`<span class="t-foot-id"><strong>${t(ne)}</strong> · <button type="button" class="text-button" data-action="edit">Change</button></span>`:``}</div>
