@@ -31,7 +31,7 @@ RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^$ index.md [L]
 # BEGIN NOX PARTY GAMES (temporary)
 RewriteRule ^game-admin/?$ https://thenoxprojects.com/gameadmin [R=301,L]
-RewriteRule ^(game|gameadmin|game1|game2|game3|game4|game5|game6|test)/?$ nox-party.html [L]
+RewriteRule ^(game|gameadmin|game1|game2|game3|game4|game5|game6|screen|sponsors|test)/?$ nox-party.html [L]
 # END NOX PARTY GAMES
 </IfModule>
 
@@ -56,7 +56,7 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "DENY"
 Header unset Content-Security-Policy
 Header always unset Content-Security-Policy
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; connect-src 'self' https://firestore.googleapis.com https://us-central1-newyearsgames.cloudfunctions.net; img-src 'self' https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; frame-ancestors 'none'"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; connect-src 'self' https://firestore.googleapis.com https://us-central1-newyearsgames.cloudfunctions.net; img-src 'self' blob: https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; frame-ancestors 'none'"
 </Files>
 # END NOX PARTY GAMES CSP
 </IfModule>
