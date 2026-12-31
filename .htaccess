@@ -31,7 +31,7 @@ RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^$ index.md [L]
 # BEGIN NOX PARTY GAMES (temporary)
 RewriteRule ^game-admin/?$ https://thenoxprojects.com/gameadmin [R=301,L]
-RewriteRule ^(game|gameadmin|game1|game2|game3|game4)/?$ nox-party.html [L]
+RewriteRule ^(game|gameadmin|game1|game2|game3|game4|game5|game6)/?$ nox-party.html [L]
 # END NOX PARTY GAMES
 </IfModule>
 
